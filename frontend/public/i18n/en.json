@@ -573,6 +573,7 @@
       "copyright": "Copyright",
       "copyrightText": "The texts, explanations and compilations on SnipAtlas were created by me. They are subject to German copyright law. Duplication, processing, distribution and any kind of exploitation outside the limits of copyright require my written consent. If you nevertheless notice a copyright infringement, please let me know. I will then remove the affected content immediately.",
       "copyrightCode": "The code examples and commands are an exception: they are there to be copied, and you are free to use them in your own projects.",
+      "copyrightMining": "I expressly reserve the use of my content for text and data mining under Section 44b of the German Copyright Act (UrhG). This includes training AI models.",
       "trademarks": "Trademarks and logos",
       "trademarksText": "The topic logos come from the Simple Icons collection (CC0 1.0), all other icons from Lucide (ISC licence). All trademarks and logos shown are the property of their respective owners and are only used to identify the respective technology. SnipAtlas is not affiliated with these companies and projects."
     },
