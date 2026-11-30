@@ -84,7 +84,7 @@ export const routes: Routes = [
   {
     path: 'anfrage',
     title: 'pages.request',
-    data: { description: 'meta.request' },
+    data: { description: 'meta.request', robots: 'noindex', canonical: '/anfrage' },
     loadComponent: () => import('./features/request/request').then((m) => m.Request),
   },
   {

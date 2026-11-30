@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LucideDynamicIcon, LucideIconData } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiError, ErrorText, formErrorText, toApiError } from '../../core/http/api-error';
@@ -21,6 +21,7 @@ import { ContactRequest, RequestKind } from '../../core/models/contact-request';
 import { bugIcon, circleCheckIcon, filePlusIcon, lightbulbIcon } from '../../core/ui/icons';
 import { RequestApi } from '../../core/api/request-api';
 import { Session } from '../../core/auth/session';
+import { RequestReference } from '../../core/browser/request-reference';
 import { describeEnvironment } from '../../core/browser/user-environment';
 import { BugFields } from './bug-fields/bug-fields';
 import { EntryFields } from './entry-fields/entry-fields';
@@ -80,6 +81,9 @@ const KINDS: KindOption[] = [
 export class Request {
   private readonly api = inject(RequestApi);
   private readonly session = inject(Session);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly requestReference = inject(RequestReference);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -102,13 +106,29 @@ export class Request {
     this.form.controls.kind.valueChanges
       .pipe(takeUntilDestroyed())
       .subscribe((kind) => this.selectKind(kind));
+    afterNextRender(() => this.applyReference());
+    this.destroyRef.onDestroy(() => this.requestReference.forget());
+  }
 
-    effect(() => {
-      const reference = this.reference();
-      if (reference) {
-        this.form.controls.bug.controls.location.setValue(reference.slice(0, LIMITS.location));
-        this.form.controls.kind.setValue('bug');
-      }
+  private applyReference(): void {
+    const fromLink = this.reference();
+    if (fromLink) {
+      this.requestReference.remember(fromLink);
+      this.removeReferenceFromUrl();
+    }
+    const reference = this.requestReference.read();
+    if (reference) {
+      this.form.controls.bug.controls.location.setValue(reference.slice(0, LIMITS.location));
+      this.form.controls.kind.setValue('bug');
+    }
+  }
+
+  private removeReferenceFromUrl(): void {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { bezug: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
     });
   }
 
@@ -133,9 +153,14 @@ export class Request {
       .send(request, this.form.controls.website.value)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => this.status.set('sent'),
+        next: () => this.markSent(),
         error: (error: unknown) => this.fail(toApiError(error)),
       });
+  }
+
+  private markSent(): void {
+    this.requestReference.forget();
+    this.status.set('sent');
   }
 
   private fail(error: ApiError): void {
