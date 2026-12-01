@@ -99,6 +99,7 @@ export class Request {
   protected readonly form = createRequestForm(inject(NonNullableFormBuilder));
   protected readonly loggedIn = computed(() => !!this.session.user());
   protected readonly sendError = signal<ErrorText | undefined>(undefined);
+  private readonly formToken = signal('');
 
   constructor() {
     this.prepareForm();
@@ -106,8 +107,21 @@ export class Request {
     this.form.controls.kind.valueChanges
       .pipe(takeUntilDestroyed())
       .subscribe((kind) => this.selectKind(kind));
-    afterNextRender(() => this.applyReference());
+    afterNextRender(() => {
+      this.applyReference();
+      this.loadFormToken();
+    });
     this.destroyRef.onDestroy(() => this.requestReference.forget());
+  }
+
+  private loadFormToken(): void {
+    this.api
+      .formToken()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (token) => this.formToken.set(token),
+        error: () => this.formToken.set(''),
+      });
   }
 
   private applyReference(): void {
@@ -148,9 +162,14 @@ export class Request {
   }
 
   private send(request: ContactRequest): void {
+    if (!this.formToken()) {
+      this.loadFormToken();
+      this.fail({ code: 'network_error' });
+      return;
+    }
     this.status.set('sending');
     this.api
-      .send(request, this.form.controls.website.value)
+      .send(request, this.form.controls.website.value, this.formToken())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => this.markSent(),
@@ -180,6 +199,7 @@ export class Request {
   protected startOver(): void {
     this.form.reset();
     this.prepareForm();
+    this.loadFormToken();
     this.submitted.set(false);
     this.status.set('idle');
   }

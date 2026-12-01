@@ -1,4 +1,5 @@
 import pytest
+from django.core import signing
 from django.forms.models import model_to_dict
 from django.urls import reverse
 from pytest_django import DjangoAssertNumQueries
@@ -7,6 +8,7 @@ from rest_framework.test import APIClient
 
 from app_accounts.models import User
 from app_content.models import Topic
+from app_feedback.form_token import SALT as FORM_TOKEN_SALT
 from app_feedback.models import Suggestion
 
 pytestmark = pytest.mark.django_db
@@ -16,6 +18,7 @@ URL = reverse('request-create')
 REASON = 'Ich verstehe interaktives Rebasen nicht.'
 IDEA = 'Eine Suche über alle Bereiche, die auch Aliase findet.'
 PROBLEM = 'Im zweiten Schritt fehlt ein Buchstabe.'
+FORM_OPENED_LONG_AGO = signing.dumps(0.0, salt=FORM_TOKEN_SALT)
 
 
 def entry_data(**changes: object) -> dict:
@@ -57,6 +60,8 @@ def bug_data(**changes: object) -> dict:
 
 
 def send(client: APIClient, data: object, **extra: str) -> Response:
+    if isinstance(data, dict):
+        data = {'formToken': FORM_OPENED_LONG_AGO} | data
     return client.post(URL, data, format='json', **extra)
 
 
@@ -235,7 +240,8 @@ def test_request_keeps_html_as_text(api_client: APIClient) -> None:
 
 
 def test_request_ignores_query_parameters(api_client: APIClient) -> None:
-    response = api_client.post(f'{URL}?kind=bug&status=done', entry_data(), format='json')
+    data = entry_data(formToken=FORM_OPENED_LONG_AGO)
+    response = api_client.post(f'{URL}?kind=bug&status=done', data, format='json')
     assert response.status_code == 201
     assert (stored()['kind'], stored()['status']) == ('entry', 'open')
 
