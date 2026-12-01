@@ -7,6 +7,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 
+from app_feedback.form_token import is_filled_in_human_time, issue_form_token
 from core.mail import mail_language
 from core.throttling import RequestRateThrottle
 
@@ -19,8 +20,22 @@ def sent_kind(data: object) -> object:
 
 
 def is_bot(data: object) -> bool:
-    """Return whether the hidden honeypot field was filled."""
-    return isinstance(data, dict) and bool(data.get('website'))
+    """Return whether the honeypot was filled or the form was sent too fast or without token."""
+    if not isinstance(data, dict):
+        return False
+    return bool(data.get('website')) or not is_filled_in_human_time(data.get('form_token'))
+
+
+class FormTokenView(generics.GenericAPIView):
+    """Hand out a signed token with the time the request form was opened."""
+
+    permission_classes = (AllowAny,)
+
+    def get(self, request: Request) -> Response:
+        """Return a new token that is never cached."""
+        response = Response({'token': issue_form_token()})
+        response['Cache-Control'] = 'no-store'
+        return response
 
 
 class RequestCreateView(generics.CreateAPIView):
