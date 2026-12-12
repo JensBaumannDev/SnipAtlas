@@ -12,7 +12,7 @@
   margin-inline: auto;
 
   &--intro {
-    max-width: rem(960);
+    max-width: none;
   }
 }
 
@@ -23,7 +23,7 @@
   text-align: center;
 
   p {
-    max-width: 72ch;
+    max-width: $prose-width;
     margin-inline: auto;
   }
 }

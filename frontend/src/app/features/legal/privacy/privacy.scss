@@ -14,6 +14,7 @@
   display: flex;
   flex-direction: column;
   gap: $space-sm;
+  max-width: $prose-width;
   hyphens: auto;
 }
 

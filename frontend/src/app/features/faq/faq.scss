@@ -85,6 +85,7 @@
 }
 
 .faq__answer {
+  max-width: $prose-width;
   padding-bottom: $space-md;
   color: var(--text);
   hyphens: auto;

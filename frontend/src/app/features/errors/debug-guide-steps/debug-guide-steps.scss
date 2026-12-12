@@ -37,7 +37,7 @@
 }
 
 .debug-guide-steps__text {
-  max-width: 70ch;
+  max-width: $prose-width;
   color: var(--text);
   overflow-wrap: anywhere;
 }
