@@ -1,0 +1,121 @@
+@use 'abstracts' as *;
+
+$area-colors: (
+  'commands': var(--area-commands),
+  'concepts': var(--area-concepts),
+  'blueprints': var(--area-guides),
+  'guides': var(--area-guides),
+  'debugging': var(--area-errors),
+  'glossary': var(--area-glossary),
+  'ai': var(--area-ai),
+  'help': var(--area-commands),
+  'neutral': var(--muted),
+);
+
+.page-head {
+  @include page-head;
+
+  gap: $space-md;
+
+  h1 {
+    @include page-title;
+  }
+}
+
+.page-head__heading {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  align-items: center;
+  min-width: 0;
+  view-transition-name: page-heading;
+
+  > p {
+    @include page-lead;
+  }
+
+  > .topic-page__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+    align-items: baseline;
+    justify-content: center;
+    font-size: $font-size-body;
+    font-weight: $font-weight-medium;
+    color: var(--muted);
+  }
+}
+
+.page-head__eyebrow {
+  font-size: $font-size-base;
+  color: var(--muted);
+
+  a {
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.page-head__lead {
+  @include page-lead;
+}
+
+.page-head__meta {
+  font-weight: $font-weight-medium;
+  color: var(--muted);
+}
+
+.page-head__icon {
+  @include area-icon(var(--accent));
+
+  .icon {
+    width: rem(36);
+    height: rem(36);
+  }
+
+  @each $name, $color in $area-colors {
+    &--#{$name} {
+      background: $color;
+    }
+  }
+}
+
+.page-head__logo {
+  width: $head-icon-size;
+  height: $head-icon-size;
+}
+
+.page-head__search {
+  width: 100%;
+  max-width: $search-pill-width;
+  margin-top: $space-md;
+  text-align: left;
+}
+
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm $space-md;
+  align-items: center;
+  justify-content: center;
+  margin-top: $space-sm;
+
+  &:empty {
+    display: none;
+  }
+}
+
+/* #region RESPONSIVE */
+@include small {
+  .page-head__logo,
+  .page-head__icon {
+    width: rem(56);
+    height: rem(56);
+  }
+}
+
+/* #endregion */

@@ -1,6 +1,5 @@
 import { Signal, computed } from '@angular/core';
 import { ExpandedSet } from '../ui/expanded-set';
-import { OutlineItem, syncOutline } from '../ui/page-outline';
 import { findSubtopic, groupBySubtopic, injectTopic } from './topic-resource';
 
 interface ListedItem {
@@ -32,17 +31,9 @@ export class TopicListing<T extends ListedItem> {
     private readonly topicSlug: Signal<string | undefined>,
     private readonly subtopicSlug: Signal<string | undefined>,
     private readonly items: Signal<T[]>,
-  ) {
-    syncOutline(() => this.outline());
-  }
+  ) {}
 
   toggleAll(): void {
     this.expanded.setAll(this.visibleSlugs(), !this.allExpanded());
-  }
-
-  private outline(): OutlineItem[] {
-    return this.subtopic()
-      ? this.visible().map((item) => ({ id: item.slug, label: item.title }))
-      : this.sections().map(({ subtopic }) => ({ id: subtopic.slug, label: subtopic.name }));
   }
 }

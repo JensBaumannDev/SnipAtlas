@@ -3,13 +3,3 @@
 :host {
   display: block;
 }
-
-// Header
-.error-detail__meaning {
-  color: var(--muted);
-}
-
-// Body
-.error-detail__body {
-  @include page-body($space-lg);
-}

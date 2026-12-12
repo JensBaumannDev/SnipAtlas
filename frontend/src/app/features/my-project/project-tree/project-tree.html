@@ -15,7 +15,9 @@
         ></svg>
         <span class="project-tree__name">{{ node.name }}{{ node.folder ? '/' : '' }}</span>
         @if (node.change) {
-          <span class="project-tree__badge">{{ 'myProject.change.' + node.change | translate }}</span>
+          <span class="project-tree__badge">{{
+            'myProject.change.' + node.change | translate
+          }}</span>
         }
         @if (!node.tracked) {
           <span class="project-tree__untracked">{{ 'myProject.untracked' | translate }}</span>

@@ -1,12 +1,12 @@
 @use 'abstracts' as *;
 
 :host {
-  display: flex;
-  flex-direction: column;
+  display: block;
+}
+
+// Article
+.legal {
   gap: $space-xl;
-  width: 100%;
-  max-width: rem(720);
-  margin-inline: auto;
 }
 
 // Sections
@@ -18,8 +18,7 @@
 }
 
 .legal__heading {
-  font-size: $font-size-lg;
-  color: var(--accent);
+  font-size: rem(24);
 }
 
 .legal__address {

@@ -60,14 +60,13 @@
         }
       </li>
     }
-    <li class="main-nav__item main-nav__item--project">
+    <li class="main-nav__item main-nav__item--extra">
       <a
-        class="main-nav__link main-nav__link--project"
+        class="main-nav__link"
         routerLink="/mein-projekt"
         routerLinkActive="main-nav__link--active"
         ariaCurrentWhenActive="page"
       >
-        <svg [lucideIcon]="routeIcon" class="icon main-nav__project-icon"></svg>
         {{ 'myProject.title' | translate }}
       </a>
     </li>
@@ -91,5 +90,12 @@
         {{ 'nav.request' | translate }}
       </a>
     </li>
+    @if (!session.user()) {
+      <li class="main-nav__item main-nav__item--login">
+        <button class="btn btn--primary main-nav__login" type="button" (click)="openLogin()">
+          {{ 'auth.login' | translate }}
+        </button>
+      </li>
+    }
   </ul>
 </nav>

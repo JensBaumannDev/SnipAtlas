@@ -21,17 +21,6 @@
   align-items: start;
 }
 
-.debug-guide-steps__number {
-  display: grid;
-  place-items: center;
-  width: rem(40);
-  height: rem(40);
-  font-weight: $font-weight-bold;
-  color: var(--bg);
-  background: var(--ink);
-  border-radius: 50%;
-}
-
 .debug-guide-steps__body {
   display: flex;
   flex-direction: column;

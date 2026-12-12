@@ -2,8 +2,14 @@
   <ul class="area-links__list" role="list">
     @for (area of areas; track area.path) {
       <li>
-        <a class="area-links__item" [routerLink]="area.path">
-          <svg [lucideIcon]="area.icon" class="icon area-links__icon" aria-hidden="true"></svg>
+        <a class="card card--link area-links__item" [routerLink]="area.path">
+          <span
+            class="page-head__icon area-links__icon"
+            [class]="'page-head__icon--' + area.color"
+            aria-hidden="true"
+          >
+            <svg [lucideIcon]="area.icon" class="icon"></svg>
+          </span>
           <span class="area-links__label">{{ area.label | translate }}</span>
           <span class="area-links__text">{{ area.description | translate }}</span>
         </a>

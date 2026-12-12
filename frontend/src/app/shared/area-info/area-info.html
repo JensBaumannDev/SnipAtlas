@@ -1,9 +1,13 @@
-@for (section of sections(); track section) {
-  @let key = area() + '.info.' + section;
-  @let id = area() + '-info-' + section;
+<div class="surface__inner">
+  <h2 class="surface__heading">{{ 'areaInfo.title' | translate }}</h2>
+  <ul class="card-grid surface__body" role="list">
+    @for (section of sections(); track section) {
+      @let key = area() + '.info.' + section;
 
-  <section class="area-info__section" [attr.aria-labelledby]="id">
-    <h2 class="area-info__title" [id]="id">{{ key + '.title' | translate }}</h2>
-    <p class="area-info__text">{{ key + '.text' | translate }}</p>
-  </section>
-}
+      <li class="card card-teaser">
+        <h3 class="card-teaser__title">{{ key + '.title' | translate }}</h3>
+        <p class="card-teaser__text">{{ key + '.text' | translate }}</p>
+      </li>
+    }
+  </ul>
+</div>

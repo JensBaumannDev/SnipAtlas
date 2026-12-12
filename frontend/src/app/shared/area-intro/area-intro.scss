@@ -1,50 +1,5 @@
 @use 'abstracts' as *;
 
 :host {
-  display: flex;
-  flex-direction: column;
-  gap: $space-section;
-  width: 100%;
-  padding-bottom: $space-section;
+  display: block;
 }
-
-// Header
-.area-intro__header {
-  margin-bottom: 0;
-}
-
-.area-intro__frame {
-  @include card-surface;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: rem(88);
-  height: rem(88);
-}
-
-.area-intro__icon {
-  width: rem(40);
-  height: rem(40);
-  color: var(--accent);
-}
-
-.area-intro__lead {
-  max-width: rem(640);
-  font-size: $font-size-lg;
-  color: var(--muted);
-}
-
-.area-intro__meta {
-  color: var(--muted);
-}
-
-/* #region RESPONSIVE */
-@include mobile {
-  :host {
-    gap: $space-xxl;
-    padding-bottom: $space-xxl;
-  }
-}
-
-/* #endregion */

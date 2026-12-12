@@ -14,8 +14,9 @@
   margin-inline: auto;
   margin-top: $space-sm;
   background: var(--raised);
-  border: 1px solid var(--line);
-  border-radius: $radius-card;
+  border: 1px solid var(--line-soft);
+  border-radius: $radius-surface-card;
+  box-shadow: var(--card-shadow);
   animation: area-menu-in var(--duration) var(--ease);
 }
 
@@ -67,7 +68,7 @@
   gap: rem(2);
   padding: $space-sm;
   text-decoration: none;
-  border-radius: $radius-lg;
+  border-radius: $radius-xl;
   transition: background var(--duration-fast);
 
   &:hover {
@@ -126,10 +127,8 @@
   aspect-ratio: 16 / 9;
   padding: $space-md;
   margin-bottom: $space-xs;
-  background:
-    radial-gradient(ellipse 70% 80% at 50% 100%, var(--hero-glow), transparent 70%),
-    var(--bg);
-  border-radius: $radius-xl;
+  background: var(--head-gradient);
+  border-radius: $radius-card;
 }
 
 .area-menu__code {
@@ -142,7 +141,7 @@
 }
 
 .area-menu__title {
-  font-size: $font-size-xl;
+  font-size: $font-size-card;
   font-weight: $font-weight-bold;
   line-height: $line-height-tight;
   color: var(--ink);
@@ -150,7 +149,13 @@
 }
 
 .area-menu__more {
-  font-weight: $font-weight-semibold;
+  @include more-link;
+
+  align-self: flex-start;
+
+  &:hover {
+    color: var(--accent);
+  }
 }
 
 // Animation

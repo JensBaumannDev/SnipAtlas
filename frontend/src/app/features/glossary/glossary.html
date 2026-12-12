@@ -1,11 +1,12 @@
-<app-area-intro
-  heading="pages.glossary"
-  lead="glossary.lead"
-  [summary]="'glossary.summary' | translate: { count: total() }"
-  [icon]="icon"
->
-  <div class="glossary__content">
-    <div class="glossary__toolbar">
+<header class="page-head">
+  <span class="page-head__icon page-head__icon--glossary" aria-hidden="true">
+    <svg [lucideIcon]="icon" class="icon"></svg>
+  </span>
+  <h1>{{ 'pages.glossary' | translate }}</h1>
+  <p class="page-head__lead">{{ 'glossary.lead' | translate }}</p>
+  <p class="page-head__meta">{{ 'glossary.summary' | translate: { count: total() } }}</p>
+  <div class="glossary__dock" appStuckState #dock="stuckState">
+    <div class="glossary__bar" [class.glossary__bar--stuck]="dock.stuck()">
       <div class="glossary__search" role="search">
         <label class="visually-hidden" for="glossary-search">{{
           'glossary.searchLabel' | translate
@@ -30,27 +31,36 @@
           </button>
         }
       </div>
-      @if (groups().length) {
-        <nav class="glossary__letters" [attr.aria-label]="'glossary.letters' | translate">
-          <ul class="glossary__letter-list" role="list">
-            @for (link of letters(); track link.letter) {
-              <li>
-                @if (link.active) {
-                  <a class="glossary__jump" [routerLink]="[]" [fragment]="letterId(link.letter)">
-                    {{ link.letter }}
-                  </a>
-                } @else {
-                  <span class="glossary__jump glossary__jump--empty" aria-hidden="true">
-                    {{ link.letter }}
-                  </span>
-                }
-              </li>
-            }
-          </ul>
-        </nav>
-      }
     </div>
+  </div>
+  @if (groups().length && !hasQuery()) {
+    <nav class="glossary__letters" [attr.aria-label]="'glossary.letters' | translate">
+      <ul class="glossary__letter-list" role="list">
+        @for (link of letters(); track link.letter) {
+          <li>
+            @if (link.active) {
+              <a
+                class="glossary__jump"
+                [routerLink]="[]"
+                [fragment]="letterId(link.letter)"
+                queryParamsHandling="preserve"
+              >
+                {{ link.letter }}
+              </a>
+            } @else {
+              <span class="glossary__jump glossary__jump--empty" aria-hidden="true">
+                {{ link.letter }}
+              </span>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+</header>
 
+<div class="surface">
+  <div class="surface__inner surface__inner--narrow">
     <p class="glossary__count" role="status">
       @if (hasQuery()) {
         @let count = filtered().length;
@@ -58,38 +68,61 @@
       }
     </p>
 
-    @for (group of groups(); track group.letter) {
-      <section
-        class="glossary__group"
-        [id]="letterId(group.letter)"
-        [attr.aria-labelledby]="letterId(group.letter) + '-heading'"
-      >
-        <h2 class="glossary__letter" [id]="letterId(group.letter) + '-heading'">
-          {{ group.letter }}
-        </h2>
-        <ul class="glossary__list" role="list">
-          @for (term of group.terms; track term.slug) {
-            <li class="glossary__term" [id]="term.slug">
-              <h3 class="glossary__name">{{ term.term }}</h3>
-              @if (term.aliases.length) {
-                <p class="glossary__aliases">
-                  {{ 'glossary.aliases' | translate }} {{ term.aliases.join(', ') }}
-                </p>
-              }
-              <p class="glossary__definition">{{ term.definition }}</p>
-              <app-report-link
-                class="glossary__report"
-                [subject]="('report.term' | translate) + ': ' + term.term"
-              />
-            </li>
-          }
-        </ul>
-      </section>
-    } @empty {
+    @if (!filtered().length) {
       <p class="glossary__empty">
         {{ 'glossary.empty' | translate }}
         <a routerLink="/anfrage">{{ 'glossary.suggest' | translate }}</a>
       </p>
+    } @else if (hasQuery()) {
+      <ul class="glossary__group glossary__results" role="list">
+        @for (term of results(); track term.slug) {
+          <li class="glossary__answer">
+            <h2 class="glossary__result-name">{{ term.term }}</h2>
+            @if (term.aliases.length) {
+              <p class="glossary__aliases">
+                {{ 'glossary.aliases' | translate }} {{ term.aliases.join(', ') }}
+              </p>
+            }
+            <p class="glossary__definition">{{ term.definition }}</p>
+          </li>
+        }
+      </ul>
+    } @else {
+      @for (group of groups(); track group.letter) {
+        <section
+          class="glossary__group"
+          [id]="letterId(group.letter)"
+          [attr.aria-labelledby]="letterId(group.letter) + '-heading'"
+        >
+          <h2 class="glossary__letter" [id]="letterId(group.letter) + '-heading'">
+            {{ group.letter }}
+          </h2>
+          <div class="glossary__names">
+            @for (term of group.terms; track term.slug) {
+              <button
+                class="glossary__name"
+                type="button"
+                [id]="term.slug"
+                [attr.aria-expanded]="open() === term.slug"
+                [attr.aria-controls]="term.slug + '-text'"
+                (click)="toggle(term.slug)"
+              >
+                {{ term.term }}
+              </button>
+              @if (open() === term.slug) {
+                <div class="glossary__answer" [id]="term.slug + '-text'">
+                  @if (term.aliases.length) {
+                    <p class="glossary__aliases">
+                      {{ 'glossary.aliases' | translate }} {{ term.aliases.join(', ') }}
+                    </p>
+                  }
+                  <p class="glossary__definition">{{ term.definition }}</p>
+                </div>
+              }
+            }
+          </div>
+        </section>
+      }
     }
   </div>
-</app-area-intro>
+</div>

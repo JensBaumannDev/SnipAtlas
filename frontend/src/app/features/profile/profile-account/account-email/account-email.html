@@ -40,7 +40,7 @@
       {{ 'profile.account.emailSaved' | translate: { email: sentTo() } }}
     </p>
   }
-  <button class="btn btn--ghost" type="submit" [disabled]="!filled() || pending()">
+  <button class="btn btn--secondary" type="submit" [disabled]="!filled() || pending()">
     {{ 'profile.account.emailSubmit' | translate }}
   </button>
 </form>

@@ -1,13 +1,22 @@
-<header class="topic-header stage" data-theme="dark">
-  @if (topic(); as topic) {
-    <app-topic-logo class="topic-header__logo" [topic]="topic" />
+<header class="page-head topic-header">
+  @if (parentLabel(); as label) {
+    <p class="page-head__eyebrow">
+      <a [routerLink]="parentLink()">{{ label }}</a>
+    </p>
   }
-  <div class="topic-header__heading">
-    @if (parentLabel(); as label) {
-      <a class="topic-header__parent" [routerLink]="parentLink()">{{ label }}</a>
-    }
+  @if (topic(); as topic) {
+    <app-topic-logo class="page-head__logo" [topic]="topic" />
+  } @else if (icon(); as icon) {
+    <span class="page-head__icon" aria-hidden="true">
+      <svg [lucideIcon]="icon" class="icon"></svg>
+    </span>
+  }
+  <div class="page-head__heading">
     <h1>{{ heading() }}</h1>
     <ng-content />
   </div>
-  <ng-content select="button, app-favorite-star" />
+  <ng-content select="app-kind-tabs, app-subtopic-tabs, app-project-navigation" />
+  <div class="page-head__actions">
+    <ng-content select="button, app-favorite-star" />
+  </div>
 </header>

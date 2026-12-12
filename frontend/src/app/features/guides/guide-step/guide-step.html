@@ -1,7 +1,7 @@
 <article class="guide-step" [class.guide-step--done]="done()" [id]="step().slug">
-  <span class="guide-step__number" aria-hidden="true">
+  <span class="step-number" [class.step-number--done]="done()" aria-hidden="true">
     @if (done()) {
-      <svg [lucideIcon]="checkIcon" class="icon guide-step__number-icon"></svg>
+      <svg [lucideIcon]="checkIcon" class="icon"></svg>
     } @else {
       {{ number() }}
     }

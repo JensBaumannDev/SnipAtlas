@@ -5,39 +5,73 @@
   color: var(--muted);
 }
 
+// Toggle
+.topic-page__toggle {
+  padding: 0;
+  font: inherit;
+  font-weight: $font-weight-semibold;
+  color: var(--accent);
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: rem(4);
+  }
+}
+
 // Sections
 .topic-page__section {
-  @include topic-section;
+  @include card;
 
-  &--plain {
-    display: block;
-    padding-top: 0;
-    border-top: 0;
+  padding: $space-xl $space-lg;
+  scroll-margin-top: $anchor-offset;
+
+  & + & {
+    margin-top: $space-md;
   }
 }
 
 .topic-page__section-title {
-  @include section-heading;
+  padding-inline: $space-md;
+  margin-bottom: $space-md;
+  font-size: $font-size-xxl;
+  line-height: $line-height-tight;
+  color: var(--accent);
+  overflow-wrap: anywhere;
 }
 
 .topic-page__section-link {
-  color: var(--ink);
+  color: var(--accent);
   text-decoration: none;
 
   &:hover {
-    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: rem(5);
   }
 }
 
 .topic-page__list {
-  @include topic-list;
-
-  .topic-page__section--plain & {
-    margin-inline: auto;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .topic-page__empty {
   padding-block: $space-lg;
   color: var(--muted);
+  text-align: center;
 }
+
+/* #region RESPONSIVE */
+@include small {
+  .topic-page__section {
+    padding: $space-lg $space-sm;
+  }
+}
+
+/* #endregion */

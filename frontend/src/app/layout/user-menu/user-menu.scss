@@ -10,21 +10,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: $control-height;
-  height: $control-height;
-  color: var(--muted);
+  width: $pill-height;
+  height: $pill-height;
+  color: var(--ink);
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: $radius-lg;
+  border-radius: 50%;
   transition:
     background-color var(--duration-fast) var(--ease),
     color var(--duration-fast) var(--ease);
 
   &:hover,
   &[aria-expanded='true'] {
-    color: var(--ink);
-    background: var(--surface);
+    background: var(--surface-card);
   }
 }
 
@@ -39,11 +38,12 @@
   top: calc(100% + $space-sm);
   right: 0;
   z-index: $z-menu;
-  width: min(#{rem(300)}, calc(100vw - #{$space-xl}));
-  padding: $space-xs;
+  width: min(#{rem(320)}, calc(100vw - #{$space-xl}));
+  padding: $space-sm;
   background: var(--raised);
-  border: 1px solid var(--line);
-  border-radius: $radius-lg;
+  border: 1px solid var(--line-soft);
+  border-radius: $radius-surface-card;
+  box-shadow: var(--card-shadow);
   animation: user-menu-in var(--duration-fast) var(--ease);
 
   &[hidden] {
@@ -53,15 +53,32 @@
 
 .user-menu__who {
   display: flex;
+  gap: $space-sm + $space-xs;
+  align-items: center;
+  padding: $space-sm;
+}
+
+.user-menu__who-icon {
+  flex: none;
+  width: rem(44);
+  height: rem(44);
+  padding: rem(11);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 50%;
+}
+
+.user-menu__who-text {
+  display: flex;
   flex-direction: column;
-  padding: $space-sm $space-sm $space-md;
-  margin-bottom: $space-xs;
+  min-width: 0;
   overflow-wrap: anywhere;
-  border-bottom: 1px solid var(--line);
 }
 
 .user-menu__email {
-  font-weight: $font-weight-medium;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: var(--ink);
 }
 
 .user-menu__state {
@@ -70,20 +87,23 @@
 
 // Collection
 .user-menu__collection {
-  padding: $space-xs $space-sm $space-md;
-  margin-bottom: $space-xs;
-  border-bottom: 1px solid var(--line);
+  padding: $space-md $space-sm;
+  margin-block: $space-xs;
+  border-block: 1px solid var(--line-soft);
 }
 
 .user-menu__heading {
   margin-bottom: $space-xs;
   font-size: $font-size-base;
-  font-weight: $font-weight-medium;
-  color: var(--muted);
+  font-weight: $font-weight-semibold;
+  color: var(--ink);
 }
 
 // List
 .user-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: rem(2);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -92,27 +112,32 @@
 .user-menu__separator {
   padding-top: $space-xs;
   margin-top: $space-xs;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-soft);
 }
 
 .user-menu__item {
   display: flex;
-  gap: $space-sm;
+  gap: $space-sm + $space-xs;
   align-items: center;
   width: 100%;
   min-height: $control-height;
   padding: 0 $space-sm;
   font-size: $font-size-base;
+  font-weight: $font-weight-medium;
   color: var(--ink);
   text-align: left;
   text-decoration: none;
   cursor: pointer;
   background: none;
   border: 0;
-  border-radius: $radius-md;
+  border-radius: $radius-xl;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
 
   &:hover {
-    background: var(--hover);
+    color: var(--accent);
+    background: var(--surface);
   }
 
   &:focus-visible {
@@ -121,9 +146,21 @@
 }
 
 .user-menu__icon {
-  width: rem(20);
-  height: rem(20);
-  color: var(--muted);
+  flex: none;
+  width: rem(32);
+  height: rem(32);
+  padding: rem(7);
+  color: var(--ink);
+  background: var(--surface-card);
+  border-radius: 50%;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+
+  .user-menu__item:hover & {
+    color: var(--on-accent);
+    background: var(--accent);
+  }
 }
 
 // Animation

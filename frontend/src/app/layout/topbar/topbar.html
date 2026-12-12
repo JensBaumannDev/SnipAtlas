@@ -1,48 +1,55 @@
 <header class="topbar">
-  <a class="brand" routerLink="/" [attr.aria-label]="'app.home' | translate">
-    <span class="logo brand__logo" aria-hidden="true"></span>
-    <span>Snip<span class="brand__accent">Atlas</span></span>
-  </a>
+  <div class="topbar__inner">
+    <a class="brand" routerLink="/" [attr.aria-label]="'app.home' | translate">
+      <span class="logo brand__logo" aria-hidden="true"></span>
+      <span>Snip<span class="brand__accent">Atlas</span></span>
+    </a>
 
-  <app-main-nav class="topbar__nav" />
+    <app-main-nav class="topbar__nav" />
 
-  <div class="topbar__main">
-    <app-search-box
-      class="topbar__search"
-      [class.topbar__search--hidden]="isHome()"
-      [inert]="isHome()"
-      inputId="search"
-      [shortcut]="!isHome()"
-    />
-
-    <div class="topbar__tools">
+    <div class="topbar__actions">
       <a
-        class="btn btn--icon topbar__tool"
-        routerLink="/anfrage"
-        routerLinkActive
+        class="topbar__project"
+        routerLink="/mein-projekt"
+        routerLinkActive="topbar__project--active"
         ariaCurrentWhenActive="page"
-        [attr.aria-label]="'nav.request' | translate"
       >
-        <svg [lucideIcon]="requestIcon" class="icon topbar__icon"></svg>
+        {{ 'myProject.title' | translate }}
       </a>
 
-      <a
-        class="btn btn--icon topbar__tool"
-        routerLink="/einstellungen"
-        routerLinkActive
-        ariaCurrentWhenActive="page"
-        [attr.aria-label]="'settings.title' | translate"
-      >
-        <svg [lucideIcon]="settingsIcon" class="icon topbar__icon"></svg>
-      </a>
+      @if (!isHome()) {
+        <button
+          #searchToggle
+          class="btn btn--icon"
+          type="button"
+          aria-controls="topbar-search"
+          aria-keyshortcuts="Control+K"
+          [attr.aria-expanded]="searchOpen()"
+          [attr.aria-label]="'search.open' | translate"
+          (click)="toggleSearch()"
+        >
+          <svg [lucideIcon]="searchIcon" class="icon topbar__icon"></svg>
+        </button>
+      }
 
       @if (session.user()) {
         <app-user-menu (loggedOut)="onLogout()" />
       } @else {
-        <button #loginButton type="button" class="btn btn--primary" (click)="openLogin()">
+        <button
+          #loginButton
+          class="btn btn--primary btn--small topbar__login"
+          type="button"
+          (click)="openLogin()"
+        >
           {{ 'auth.login' | translate }}
         </button>
       }
     </div>
   </div>
+
+  @if (searchOpen() && !isHome()) {
+    <div class="topbar__search" id="topbar-search">
+      <app-search-box class="topbar__search-box" inputId="search" [shortcut]="true" />
+    </div>
+  }
 </header>

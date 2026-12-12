@@ -5,7 +5,10 @@
 }
 
 .project-access__form {
+  @include card;
+
   max-width: rem(480);
+  padding: $space-xl;
   margin-inline: auto;
 
   &--intro {
@@ -13,28 +16,9 @@
   }
 }
 
-.project-access__heading {
-  display: grid;
-  gap: $space-sm;
-}
-
-.project-access__eyebrow {
-  font-size: $font-size-base;
-  font-weight: $font-weight-semibold;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.project-access__lead {
-  max-width: 58ch;
-  font-size: $font-size-lg;
-  color: var(--muted);
-  text-wrap: balance;
-}
-
 .project-access__intro {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: $space-md;
   text-align: center;
 
@@ -45,13 +29,13 @@
 }
 
 .project-access__sample {
-  @include card-surface;
-
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: $space-lg;
   padding: $space-lg;
   margin-block: $space-sm;
+  background: var(--surface);
+  border-radius: $radius-card;
 
   figure {
     margin: 0;
@@ -65,6 +49,7 @@
     width: fit-content;
     max-width: 100%;
     margin-inline: auto;
+    overflow-x: auto;
     text-align: left;
   }
 
@@ -80,7 +65,7 @@
   margin-top: $space-md;
   text-align: left;
   overflow-wrap: anywhere;
-  background: var(--bg);
+  background: var(--code-bg);
   border-radius: $radius-xs;
 }
 
@@ -125,17 +110,6 @@
   justify-content: center;
 }
 
-.project-access__register {
-  font-weight: $font-weight-semibold;
-  color: var(--on-accent);
-  background: var(--accent);
-
-  &:hover {
-    color: var(--bg);
-    background: var(--ink);
-  }
-}
-
 /* #region RESPONSIVE */
 @include mobile {
   .project-access__sample {
@@ -149,6 +123,14 @@
 }
 
 @include small {
+  .project-access__form {
+    padding: $space-lg $space-md;
+  }
+
+  .project-access__sample {
+    padding: $space-md $space-sm;
+  }
+
   .project-access__phase-list {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1,10 +1,10 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DebugGuideApi } from '../../core/api/debug-guide-api';
 import { ErrorApi } from '../../core/api/error-api';
 import { triangleAlertIcon } from '../../core/ui/icons';
-import { syncOutline } from '../../core/ui/page-outline';
+import { ExpandedSet } from '../../core/ui/expanded-set';
 import { injectTopic } from '../../core/content/topic-resource';
 import { ContentPaths } from '../../core/content/content-paths';
 import { AreaInfo } from '../../shared/area-info/area-info';
@@ -57,14 +57,11 @@ export class Errors {
 
   protected readonly currentTopic = injectTopic(this.topic);
 
-  constructor() {
-    syncOutline(() =>
-      this.currentTopic()
-        ? [
-            ...this.topicGuides.value().map((guide) => ({ id: guide.slug, label: guide.title })),
-            ...this.errors.value().map((error) => ({ id: error.slug, label: error.message })),
-          ]
-        : [],
-    );
+  protected readonly expanded = new ExpandedSet();
+  private readonly errorSlugs = computed(() => this.errors.value().map((error) => error.slug));
+  protected readonly allExpanded = computed(() => this.expanded.hasAll(this.errorSlugs()));
+
+  protected toggleAll(): void {
+    this.expanded.setAll(this.errorSlugs(), !this.allExpanded());
   }
 }

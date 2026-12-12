@@ -6,38 +6,18 @@
 
 // Step
 .guide-step {
+  @include card;
+
   display: grid;
   grid-template-columns: rem(40) minmax(0, 1fr);
   gap: $space-md;
-  padding-block: $space-xl;
-  scroll-margin-top: $topbar-height + rem(80);
-  border-bottom: 1px solid var(--line);
+  padding: rem(28);
+  scroll-margin-top: calc($anchor-offset + rem(56));
 
   &--done .guide-step__title {
     color: var(--muted);
     text-decoration: line-through;
   }
-}
-
-.guide-step__number {
-  display: grid;
-  place-items: center;
-  width: rem(40);
-  height: rem(40);
-  font-weight: $font-weight-bold;
-  color: var(--bg);
-  background: var(--ink);
-  border-radius: 50%;
-
-  .guide-step--done & {
-    color: var(--on-accent);
-    background: var(--accent);
-  }
-}
-
-.guide-step__number-icon {
-  width: rem(20);
-  height: rem(20);
 }
 
 // Body
@@ -50,7 +30,7 @@
 }
 
 .guide-step__title {
-  font-size: $font-size-xl;
+  font-size: $font-size-card;
   font-weight: $font-weight-bold;
   line-height: $line-height-tight;
   color: var(--ink);

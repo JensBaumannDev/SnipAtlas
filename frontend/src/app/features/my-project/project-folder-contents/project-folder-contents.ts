@@ -2,8 +2,9 @@ import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideDynamicIcon } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
+import { stepKey } from '../../../core/content/roadmap-steps';
 import { TreeNode } from '../../../core/models/roadmap';
-import { arrowRightIcon, fileIcon, folderIcon } from '../../../core/ui/icons';
+import { chevronRightIcon, fileIcon, folderIcon } from '../../../core/ui/icons';
 import { folderPaths } from '../tree-paths';
 
 @Component({
@@ -21,7 +22,11 @@ export class ProjectFolderContents {
     folderPaths(this.folder().path).map((path) => ({ path, name: path.split('/').at(-2) })),
   );
 
-  protected readonly arrowRightIcon = arrowRightIcon;
+  protected readonly chevronRightIcon = chevronRightIcon;
   protected readonly fileIcon = fileIcon;
   protected readonly folderIcon = folderIcon;
+
+  protected stepFragment(node: TreeNode): string {
+    return stepKey(node.phase ?? '', node.step ?? '');
+  }
 }

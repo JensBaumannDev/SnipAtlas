@@ -1,8 +1,5 @@
 <app-disclosure [anchor]="entry().slug" [level]="level()" [(expanded)]="expanded">
   <span disclosure-title>{{ entry().title }}</span>
-  @if (!expanded()) {
-    <code disclosure-summary>{{ peek() }}</code>
-  }
   <app-favorite-star disclosure-action [entry]="entry()" />
 
   <app-term-text class="entry-card__description" [text]="entry().description" />

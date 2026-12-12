@@ -15,6 +15,7 @@ export class DebugGuideSteps {
   private readonly os = inject(Preferences).os;
 
   readonly guide = input.required<DebugGuide>();
+  readonly level = input<2 | 3 | 4>(4);
 
   protected readonly steps = computed(() =>
     this.guide().steps.map((step) => ({

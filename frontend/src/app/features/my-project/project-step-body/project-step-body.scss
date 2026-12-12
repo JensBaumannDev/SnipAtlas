@@ -1,0 +1,131 @@
+@use 'abstracts' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+// Parts
+.project-step-body__part {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  min-width: 0;
+}
+
+.project-step-body__heading {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: var(--ink);
+}
+
+.project-step-body__where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs $space-sm;
+  align-items: center;
+}
+
+.project-step-body__folder {
+  font-family: inherit;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.project-step-body__file {
+  margin-top: $space-xs;
+  font-weight: $font-weight-semibold;
+  color: var(--ink);
+}
+
+// Tree
+.project-step-body__tree {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding-top: $space-lg;
+  border-top: 1px solid var(--line);
+}
+
+.project-step-body__tree-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $space-lg;
+  align-items: start;
+}
+
+.project-step-body__tree-view {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.project-step-body__explanations {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  margin: 0;
+}
+
+.project-step-body__explanation {
+  dd {
+    margin: 0;
+    color: var(--text);
+  }
+}
+
+.project-step-body__path {
+  font-family: inherit;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.project-step-body__change {
+  margin-left: $space-xs;
+  color: var(--muted);
+}
+
+// Links
+.project-step-body__links {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.project-step-body__link {
+  @include text-link;
+
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+// Note
+.project-step-body__note {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.project-step-body__note-actions {
+  display: flex;
+  gap: $space-md;
+  align-items: center;
+  margin-top: $space-sm;
+}
+
+.project-step-body__saved {
+  color: var(--muted);
+}
+
+/* #region RESPONSIVE */
+@include mobile {
+  .project-step-body__tree-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* #endregion */

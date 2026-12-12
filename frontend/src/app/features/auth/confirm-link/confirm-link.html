@@ -1,31 +1,35 @@
-<header class="stage" data-theme="dark">
+<header class="page-head">
   <h1>{{ texts + '.title' | translate }}</h1>
 </header>
 
-@switch (status()) {
-  @case ('pending') {
-    <p class="confirm-link__result" role="status">{{ 'confirmLink.pending' | translate }}</p>
-  }
-  @case ('done') {
-    <section class="confirm-link__result" role="status">
-      <p>{{ texts + '.done' | translate }}</p>
-      <ng-container [ngTemplateOutlet]="next" />
-    </section>
-  }
-  @case ('invalid') {
-    <section class="confirm-link__result" role="alert">
-      <p>{{ texts + '.invalid' | translate }}</p>
-      <ng-container [ngTemplateOutlet]="next" />
-    </section>
-  }
-  @case ('failed') {
-    @if (errorText(); as message) {
-      <p class="confirm-link__result field__error" role="alert">
-        {{ message.key | translate: message.params }}
-      </p>
+<div class="surface">
+  <div class="surface__inner">
+    @switch (status()) {
+      @case ('pending') {
+        <p class="confirm-link__result" role="status">{{ 'confirmLink.pending' | translate }}</p>
+      }
+      @case ('done') {
+        <section class="confirm-link__result" role="status">
+          <p>{{ texts + '.done' | translate }}</p>
+          <ng-container [ngTemplateOutlet]="next" />
+        </section>
+      }
+      @case ('invalid') {
+        <section class="confirm-link__result" role="alert">
+          <p>{{ texts + '.invalid' | translate }}</p>
+          <ng-container [ngTemplateOutlet]="next" />
+        </section>
+      }
+      @case ('failed') {
+        @if (errorText(); as message) {
+          <p class="confirm-link__result field__error" role="alert">
+            {{ message.key | translate: message.params }}
+          </p>
+        }
+      }
     }
-  }
-}
+  </div>
+</div>
 
 <ng-template #next>
   @if (signedIn()) {

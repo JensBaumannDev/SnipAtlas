@@ -1,42 +1,37 @@
 @use 'abstracts' as *;
 
 .btn {
-  display: inline-flex;
-  gap: $space-sm;
-  align-items: center;
-  justify-content: center;
-  min-height: $control-height;
-  padding: 0 $space-md;
-  font-size: $font-size-base;
-  font-weight: $font-weight-medium;
-  white-space: nowrap;
-  text-decoration: none;
+  @include pill;
+
+  cursor: pointer;
   background: none;
-  border: 1px solid transparent;
-  border-radius: $radius-lg;
-  transition: opacity var(--duration-fast);
 
   &:disabled {
     cursor: not-allowed;
     opacity: $opacity-disabled;
   }
-}
 
-.btn--primary {
-  font-weight: $font-weight-semibold;
-  color: var(--bg);
-  background: var(--ink);
-
-  &:hover:not(:disabled) {
-    color: var(--on-accent);
-    background: var(--accent);
-    border-color: var(--accent);
+  &--small {
+    min-height: $pill-height-small;
+    padding-inline: $space-md;
   }
 }
 
-.btn--ghost {
+.btn--primary {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+
+  &:hover:not(:disabled) {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+  }
+}
+
+.btn--secondary {
+  font-weight: $font-weight-medium;
   color: var(--ink);
-  background: var(--surface);
+  background: var(--card);
   border-color: var(--line);
 
   &:hover:not(:disabled) {
@@ -48,26 +43,23 @@
 
 .btn--danger {
   color: var(--danger);
+  background: var(--card);
   border-color: var(--danger);
 
   &:hover:not(:disabled) {
-    color: var(--on-accent);
-    background: var(--danger);
-    border-color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 10%, var(--card));
   }
 }
 
 .btn--icon {
-  width: $control-height;
+  width: $pill-height;
   padding: 0;
-  color: var(--muted);
-  background: var(--surface);
-  border-color: var(--line);
+  color: var(--ink);
+  border-radius: 50%;
 
-  &:hover:not(:disabled) {
-    color: var(--on-accent);
-    background: var(--accent);
-    border-color: var(--accent);
+  &:hover:not(:disabled),
+  &[aria-expanded='true'] {
+    background: var(--surface-card);
   }
 
   &[aria-current='page'] {

@@ -1,0 +1,45 @@
+@use 'abstracts' as *;
+
+.tab-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+  justify-content: center;
+  max-width: 100%;
+  padding: $space-xs;
+  margin: $space-sm 0 0;
+  list-style: none;
+  background: var(--tint-white);
+  border-radius: $radius-pill;
+}
+
+.tab-bar__tab {
+  @include pill($pill-height-small);
+
+  font-weight: $font-weight-medium;
+  color: var(--text);
+
+  &:hover {
+    color: var(--accent);
+  }
+
+  &--active,
+  &--active:hover {
+    font-weight: $font-weight-semibold;
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+}
+
+/* #region RESPONSIVE */
+@include small {
+  .tab-bar {
+    border-radius: $radius-surface-card;
+  }
+
+  .tab-bar__tab {
+    padding-inline: $space-sm + $space-xs;
+  }
+}
+
+/* #endregion */

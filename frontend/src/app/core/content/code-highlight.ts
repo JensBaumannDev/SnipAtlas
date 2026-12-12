@@ -71,16 +71,6 @@ export function highlight(code: string, language: CodeLanguage): CodeLine[] {
   return code.split('\n').map((line) => highlightLine(line, language));
 }
 
-export function firstCodeLine(code: string): string {
-  const lines = code.split('\n').map((line) => line.trim());
-  const index = lines.findIndex((line) => line && !line.startsWith('#') && !line.startsWith('//'));
-  if (index === -1) {
-    return '';
-  }
-  const hasMore = lines.slice(index + 1).some(Boolean);
-  return hasMore ? `${lines[index]} …` : lines[index];
-}
-
 function highlightLine(line: string, language: CodeLanguage): CodeLine {
   const trimmed = line.trim();
   if (!trimmed) {

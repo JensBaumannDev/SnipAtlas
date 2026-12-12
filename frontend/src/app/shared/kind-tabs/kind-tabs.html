@@ -1,13 +1,13 @@
 @if (tabs().length > 1) {
   <nav [attr.aria-label]="'ai.kinds' | translate">
-    <ul class="kind-tabs__list" role="list">
+    <ul class="tab-bar" role="list">
       @for (tab of tabs(); track tab.kind) {
         <li>
           <a
-            class="kind-tabs__tab"
+            class="tab-bar__tab"
             [routerLink]="tab.link"
             [info]="keepScroll"
-            routerLinkActive="kind-tabs__tab--active"
+            routerLinkActive="tab-bar__tab--active"
             ariaCurrentWhenActive="page"
           >
             {{ tab.label | translate }}

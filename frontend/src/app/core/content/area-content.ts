@@ -2,10 +2,14 @@ import { Injector, Service, Signal, Type, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Observable, combineLatest, from, map, switchMap } from 'rxjs';
 import { NavArea } from './area-links';
-import { CONTENT_AREAS, ContentIndex, mergeIndex } from './content-index';
+import { CONTENT_AREAS, ContentArea, ContentIndex, mergeIndex } from './content-index';
 import { DebugGuide } from '../models/debug-guide';
 import { Topic } from '../models/topic';
 
+const loadEntryApi = () => import('../api/entry-api').then((m) => m.EntryApi);
+const loadConceptApi = () => import('../api/concept-api').then((m) => m.ConceptApi);
+const loadBlueprintApi = () => import('../api/blueprint-api').then((m) => m.BlueprintApi);
+const loadErrorApi = () => import('../api/error-api').then((m) => m.ErrorApi);
 const loadDebugGuideApi = () => import('../api/debug-guide-api').then((m) => m.DebugGuideApi);
 
 interface IndexSource {
@@ -16,10 +20,17 @@ interface TopicSource {
   getByTopic(topic: string): Observable<unknown>;
 }
 
+const INDEX_SOURCES: Record<ContentArea, readonly (() => Promise<Type<IndexSource>>)[]> = {
+  commands: [loadEntryApi],
+  concepts: [loadConceptApi],
+  blueprints: [loadBlueprintApi],
+  debugging: [loadErrorApi, loadDebugGuideApi],
+};
+
 const TOPIC_SOURCES: readonly (() => Promise<Type<TopicSource>>)[] = [
-  () => import('../api/entry-api').then((m) => m.EntryApi),
-  () => import('../api/concept-api').then((m) => m.ConceptApi),
-  () => import('../api/error-api').then((m) => m.ErrorApi),
+  loadEntryApi,
+  loadConceptApi,
+  loadErrorApi,
   loadDebugGuideApi,
 ];
 
@@ -38,21 +49,11 @@ export class AreaContent {
   private kindIndexes?: Signal<ContentIndex[]>;
 
   getIndex(area: NavArea): Observable<ContentIndex> {
-    switch (area) {
-      case 'commands':
-        return this.load(() => import('../api/entry-api').then((m) => m.EntryApi));
-      case 'concepts':
-        return this.load(() => import('../api/concept-api').then((m) => m.ConceptApi));
-      case 'blueprints':
-        return this.load(() => import('../api/blueprint-api').then((m) => m.BlueprintApi));
-      case 'debugging':
-        return combineLatest([
-          this.load(() => import('../api/error-api').then((m) => m.ErrorApi)),
-          this.load(loadDebugGuideApi),
-        ]).pipe(map((indexes) => mergeIndex(...indexes)));
-      case 'ai':
-        return this.getAiIndex();
+    if (area === 'ai') {
+      return this.getAiIndex();
     }
+    const sources = INDEX_SOURCES[area].map((source) => this.load(source));
+    return combineLatest(sources).pipe(map((indexes) => mergeIndex(...indexes)));
   }
 
   getKindIndexes(): Observable<ContentIndex[]> {

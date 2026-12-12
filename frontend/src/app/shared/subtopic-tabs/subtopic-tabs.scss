@@ -4,36 +4,3 @@
   display: block;
   view-transition-name: subtopic-tabs;
 }
-
-// Tabs
-.subtopic-tabs__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-sm;
-  justify-content: center;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.subtopic-tabs__tab {
-  @include navigation-pill;
-}
-
-/* #region RESPONSIVE */
-@include mobile {
-  .subtopic-tabs__list {
-    flex-wrap: nowrap;
-    justify-content: safe center;
-    padding: $space-xs $space-md;
-    margin-inline: -$space-md;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .subtopic-tabs__tab {
-    white-space: nowrap;
-  }
-}
-
-/* #endregion */

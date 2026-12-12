@@ -1,4 +1,6 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
+import { stepKey } from '../../core/content/roadmap-steps';
 
 export const MY_PROJECT_ROUTES: Routes = [
   {
@@ -19,7 +21,9 @@ export const MY_PROJECT_ROUTES: Routes = [
   },
   {
     path: ':phase/:step',
-    loadComponent: () =>
-      import('./project-step-page/project-step-page').then((m) => m.ProjectStepPage),
+    redirectTo: ({ params }) =>
+      inject(Router).createUrlTree(['/mein-projekt'], {
+        fragment: stepKey(params['phase'], params['step']),
+      }),
   },
 ];

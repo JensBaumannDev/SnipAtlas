@@ -16,7 +16,7 @@
   color: var(--on-accent);
   text-decoration: none;
   background: var(--accent);
-  border-radius: $radius-md;
+  border-radius: $radius-pill;
   transform: translateY(-200%);
 
   &:focus-visible {
@@ -25,60 +25,20 @@
 }
 
 .shell {
-  position: relative;
-  display: grid;
   flex: 1;
-  grid-template-columns: minmax(0, 1fr) minmax(0, $content-max-width) minmax(0, 1fr);
-  column-gap: $space-xxl;
-  align-items: start;
-  padding-inline: $space-xl;
+  min-width: 0;
   overflow-x: clip;
-  isolation: isolate;
 }
 
 .shell__content {
-  --stage-offset: #{$space-xl};
-
-  grid-column: 2;
-  min-width: 0;
-  padding-block: $space-xl;
-
   &:focus {
     outline: none;
   }
 }
 
 .shell__notice {
-  margin-bottom: $space-xl;
+  @include wrap;
+
+  display: block;
+  margin-block: $space-md;
 }
-
-/* #region RESPONSIVE */
-@include wide {
-  .shell {
-    grid-template-columns:
-      minmax($outline-width, 1fr) minmax(0, $content-max-width)
-      minmax($outline-width, 1fr);
-
-    &:has(> app-outline:not(:empty)) {
-      grid-template-columns:
-        minmax($outline-width, 1fr) minmax(0, $topic-section-width)
-        minmax($outline-width, 1fr);
-    }
-  }
-}
-
-@include mobile {
-  .shell {
-    grid-template-columns: minmax(0, 1fr);
-    padding: $space-md;
-  }
-
-  .shell__content {
-    --stage-offset: #{$space-md};
-
-    grid-column: 1;
-    padding-block: 0;
-  }
-}
-
-/* #endregion */

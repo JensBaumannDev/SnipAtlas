@@ -32,8 +32,11 @@ export class ProjectAccess {
 
   protected show(view: AuthView): void {
     this.view.set(view);
-    afterNextRender(() => this.host.nativeElement.querySelector<HTMLElement>('#auth-title')?.focus(), {
-      injector: this.injector,
-    });
+    afterNextRender(
+      () => this.host.nativeElement.querySelector<HTMLElement>('#auth-title')?.focus(),
+      {
+        injector: this.injector,
+      },
+    );
   }
 }

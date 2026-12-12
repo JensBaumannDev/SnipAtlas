@@ -5,7 +5,6 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { BlueprintApi } from '../../core/api/blueprint-api';
 import { BlueprintProgress } from '../../core/user-data/blueprint-progress';
 import { routeIcon } from '../../core/ui/icons';
-import { syncOutline } from '../../core/ui/page-outline';
 import { injectTopic } from '../../core/content/topic-resource';
 import { ContentPaths } from '../../core/content/content-paths';
 import { AreaInfo } from '../../shared/area-info/area-info';
@@ -50,15 +49,4 @@ export class Guides {
   protected readonly topicBlueprints = computed(() =>
     this.blueprints().filter((blueprint) => blueprint.topic === this.topic()),
   );
-
-  constructor() {
-    syncOutline(() =>
-      this.currentTopic()
-        ? this.topicBlueprints().map((blueprint) => ({
-            id: blueprint.slug,
-            label: blueprint.title,
-          }))
-        : [],
-    );
-  }
 }

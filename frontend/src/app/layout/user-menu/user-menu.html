@@ -11,10 +11,13 @@
 </button>
 
 <div class="user-menu__panel" id="user-menu" [hidden]="!open()">
-  <p class="user-menu__who">
-    <span class="user-menu__email">{{ session.user()?.email }}</span>
-    <span class="user-menu__state">{{ 'account.signedIn' | translate }}</span>
-  </p>
+  <div class="user-menu__who">
+    <svg [lucideIcon]="userIcon" class="icon user-menu__who-icon" aria-hidden="true"></svg>
+    <p class="user-menu__who-text">
+      <span class="user-menu__email">{{ session.user()?.email }}</span>
+      <span class="user-menu__state">{{ 'account.signedIn' | translate }}</span>
+    </p>
+  </div>
 
   <section class="user-menu__collection" aria-labelledby="user-menu-collection">
     <h2 class="user-menu__heading" id="user-menu-collection">

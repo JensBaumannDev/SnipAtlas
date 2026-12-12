@@ -1,40 +1,40 @@
 <app-topic-header
+  [icon]="headerIcon"
   [heading]="'myProject.structurePage.title' | translate"
   [parentLabel]="'myProject.title' | translate"
   parentLink="/mein-projekt"
 >
   <p class="project-structure__lead">{{ 'myProject.structurePage.lead' | translate }}</p>
+  <app-project-navigation />
 </app-topic-header>
 
-<app-project-navigation />
-
-<div class="project-structure">
-  @if (tree.hasValue()) {
-    <p class="project-structure__info">
-      <svg
-        [lucideIcon]="lightbulbIcon"
-        class="project-structure__info-icon"
-        aria-hidden="true"
-      ></svg>
-      {{ 'myProject.structurePage.info' | translate }}
-    </p>
-    <div class="project-structure__layout">
-      <app-project-folder-tree
-        class="project-structure__tree"
-        [nodes]="tree.value()"
-        [(selected)]="selected"
-        [(open)]="open"
-      />
-      <app-project-folder-contents
-        [folder]="folder()"
-        [selected]="selected()"
-        (opened)="openFolder($event)"
-      />
+<div class="surface">
+  <div class="surface__inner">
+    <div class="project-structure">
+      @if (tree.hasValue()) {
+        <p class="project-structure__info">
+          {{ 'myProject.structurePage.info' | translate }}
+        </p>
+        <div class="project-structure__layout">
+          <app-project-folder-tree
+            class="project-structure__tree"
+            [nodes]="tree.value()"
+            [(selected)]="selected"
+            [(open)]="open"
+          />
+          <app-project-folder-contents
+            class="project-structure__contents"
+            [folder]="folder()"
+            [selected]="selected()"
+            (opened)="openFolder($event)"
+          />
+        </div>
+      } @else if (project.ready() && !project.blocks().length) {
+        <p>{{ 'myProject.missing' | translate }}</p>
+        <a class="btn btn--primary" routerLink="/mein-projekt/neu">
+          {{ 'myProject.setup.title' | translate }}
+        </a>
+      }
     </div>
-  } @else if (project.ready() && !project.blocks().length) {
-    <p>{{ 'myProject.missing' | translate }}</p>
-    <a class="btn btn--primary" routerLink="/mein-projekt/neu">
-      {{ 'myProject.setup.title' | translate }}
-    </a>
-  }
+  </div>
 </div>

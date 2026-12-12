@@ -7,7 +7,6 @@ import { BlueprintApi } from '../../../core/api/blueprint-api';
 import { BlueprintProgress } from '../../../core/user-data/blueprint-progress';
 import { checkIcon, routeIcon } from '../../../core/ui/icons';
 import { MyProject } from '../../../core/user-data/my-project';
-import { syncOutline } from '../../../core/ui/page-outline';
 import { placeholderKeys } from '../../../core/user-data/project-values';
 import { injectTopic } from '../../../core/content/topic-resource';
 import { ContentPaths } from '../../../core/content/content-paths';
@@ -68,12 +67,6 @@ export class GuideDetail {
     const blueprint = this.blueprint();
     return blueprint ? this.progress.doneCount(blueprint) : 0;
   });
-
-  constructor() {
-    syncOutline(
-      () => this.blueprint()?.steps.map((step) => ({ id: step.slug, label: step.title })) ?? [],
-    );
-  }
 
   protected isDone(step: string): boolean {
     return this.doneSteps().includes(step);

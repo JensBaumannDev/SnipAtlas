@@ -4,74 +4,71 @@
   display: block;
 }
 
-// Header
-.project-setup__lead {
-  max-width: rem(720);
-  font-size: $font-size-lg;
-  color: var(--muted);
-}
-
 // Form
 .project-setup {
-  @include page-body($space-xl);
-}
-
-.project-setup__question {
   display: flex;
   flex-direction: column;
   gap: $space-md;
-  min-width: 0;
-  padding: 0;
+}
+
+.project-setup__question {
+  @include card;
+
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding: $space-xl $space-lg;
   margin: 0;
   border: 0;
 }
 
 .project-setup__legend {
+  float: inline-start;
   display: flex;
   gap: $space-md;
   align-items: center;
+  width: 100%;
   padding: 0;
   margin-bottom: $space-md;
   font-size: $font-size-xl;
   font-weight: $font-weight-bold;
   line-height: $line-height-tight;
   color: var(--ink);
-}
 
-.project-setup__number {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: rem(40);
-  height: rem(40);
-  color: var(--bg);
-  background: var(--ink);
-  border-radius: 50%;
+  + * {
+    clear: both;
+  }
 }
 
 // Kind cards
 .project-setup__cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: $space-md;
+  gap: $space-sm;
 }
 
 .project-setup__card {
-  @include card-surface;
-
   display: flex;
   flex-direction: column;
   gap: $space-xs;
-  padding: $space-lg;
+  padding: $space-md $space-md $space-lg;
   cursor: pointer;
-  border: 2px solid transparent;
+  border: 1px solid var(--line);
+  border-radius: rem(14);
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast);
+
+  &:hover {
+    border-color: var(--accent);
+  }
 
   &:has(:focus-visible) {
     @include focus-ring;
   }
 
   &--active {
-    background: var(--bg);
+    background: var(--accent-soft);
     border-color: var(--accent);
   }
 }
@@ -85,8 +82,12 @@
 
 .project-setup__card-title {
   font-size: $font-size-lg;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
   color: var(--ink);
+
+  .project-setup__card--active & {
+    color: var(--accent-strong);
+  }
 }
 
 .project-setup__radio {
@@ -119,39 +120,39 @@
 }
 
 .project-setup__option {
-  display: inline-flex;
-  gap: $space-xs;
-  align-items: center;
-  min-height: $control-height;
-  padding: 0 $space-md;
+  @include pill($pill-height-small);
+
+  font-weight: $font-weight-medium;
   color: var(--ink);
   cursor: pointer;
-  border: 1px solid var(--line);
-  border-radius: $radius-sm;
+  background: var(--surface-card);
 
-  &:has(:checked) {
-    font-weight: $font-weight-semibold;
+  &:hover {
     color: var(--accent);
-    border-color: var(--accent);
+  }
+
+  &:has(:checked),
+  &:has(:checked):hover {
+    font-weight: $font-weight-semibold;
+    color: var(--on-accent);
+    background: var(--accent);
   }
 
   &:has(:focus-visible) {
     @include focus-ring;
   }
 
-  &--off {
+  &--off,
+  &--off:hover {
     color: var(--muted);
     cursor: not-allowed;
-    border-style: dashed;
-  }
-
-  input {
-    accent-color: var(--accent);
+    background: none;
+    border-color: var(--line);
   }
 }
 
 .project-setup__soon {
-  color: var(--muted);
+  font-weight: $font-weight-book;
 }
 
 .project-setup__hint {
@@ -161,18 +162,19 @@
 
 // Summary
 .project-setup__summary {
+  @include card;
+
   display: flex;
   flex-wrap: wrap;
   gap: $space-md;
   align-items: center;
   justify-content: space-between;
-  padding-top: $space-lg;
-  border-top: 1px solid var(--line);
+  padding: $space-lg;
 }
 
 .project-setup__summary-text {
   font-size: $font-size-lg;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-semibold;
   color: var(--ink);
 }
 
@@ -184,6 +186,12 @@
 
   .project-setup__group {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@include small {
+  .project-setup__question {
+    padding: $space-lg $space-md;
   }
 }
 

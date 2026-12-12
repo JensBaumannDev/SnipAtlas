@@ -1,11 +1,14 @@
-<section aria-labelledby="related-title">
-  <h2 class="related-list__title" id="related-title">
+<section class="surface__inner" aria-labelledby="related-title">
+  <h2 class="surface__heading" id="related-title">
     {{ 'item.moreIn' | translate: { name: name() } }}
   </h2>
-  <ul class="related-list__list" role="list">
+  <ul class="card-grid surface__body" role="list">
     @for (item of items(); track item.slug) {
       <li>
-        <a class="related-list__link" [routerLink]="item.link">{{ item.title }}</a>
+        <a class="card card--link card-teaser related-list__card" [routerLink]="item.link">
+          <span class="card-teaser__title">{{ item.title }}</span>
+          <span class="card-teaser__more">{{ 'item.more' | translate }}</span>
+        </a>
       </li>
     }
   </ul>

@@ -1,11 +1,12 @@
-<nav [attr.aria-label]="'nav.subtopics' | translate">
-  <ul class="subtopic-tabs__list" role="list">
+<nav class="subtopic-tabs" aria-labelledby="subtopic-tabs-title">
+  <h2 class="visually-hidden" id="subtopic-tabs-title">{{ 'nav.filter' | translate }}</h2>
+  <ul class="chips subtopic-tabs__list" role="list">
     <li>
       <a
-        class="subtopic-tabs__tab"
+        class="chip"
         [routerLink]="path()"
         [info]="keepScroll"
-        routerLinkActive="subtopic-tabs__tab--active"
+        routerLinkActive="chip--active"
         [routerLinkActiveOptions]="{ exact: true }"
         ariaCurrentWhenActive="page"
       >
@@ -15,10 +16,10 @@
     @for (subtopic of subtopics(); track subtopic.slug) {
       <li>
         <a
-          class="subtopic-tabs__tab"
+          class="chip"
           [routerLink]="[...path(), subtopic.slug]"
           [info]="keepScroll"
-          routerLinkActive="subtopic-tabs__tab--active"
+          routerLinkActive="chip--active"
           ariaCurrentWhenActive="page"
         >
           {{ subtopic.name }}

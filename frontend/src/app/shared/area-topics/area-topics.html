@@ -1,22 +1,22 @@
-<section class="area-topics" [attr.aria-labelledby]="area() + '-topics'">
-  <h2 class="area-topics__title" [id]="area() + '-topics'">{{ 'nav.topics' | translate }}</h2>
-  <div class="area-topics__columns">
+<section class="surface__inner" [attr.aria-labelledby]="area() + '-topics'">
+  <h2 class="surface__heading" [id]="area() + '-topics'">{{ 'areaTopics.title' | translate }}</h2>
+  <div class="area-topics__groups">
     @for (group of columns(); track group.slug) {
-      <section [attr.aria-labelledby]="area() + '-topics-' + group.slug">
+      <section class="area-topics__group" [attr.aria-labelledby]="area() + '-topics-' + group.slug">
         <h3 class="area-topics__heading" [id]="area() + '-topics-' + group.slug">
           {{ group.translate ? (group.name | translate) : group.name }}
         </h3>
         <ul class="area-topics__list" role="list">
           @for (topic of group.topics; track topic.slug; let i = $index) {
             <li>
-              <a class="area-topics__topic" [routerLink]="[group.path, topic.slug]">
-                <span class="area-topics__name">
-                  <app-topic-logo class="area-topics__logo" [topic]="topic" />
-                  {{ topic.name }}
+              <a class="card card--link area-topics__topic" [routerLink]="[group.path, topic.slug]">
+                <app-topic-logo class="area-topics__logo" [topic]="topic" />
+                <span class="area-topics__text">
+                  <span class="area-topics__name">{{ topic.name }}</span>
+                  @if (group.summaries[i]; as summary) {
+                    <span class="area-topics__summary">{{ summary }}</span>
+                  }
                 </span>
-                @if (group.summaries[i]; as summary) {
-                  <span class="area-topics__summary">{{ summary }}</span>
-                }
               </a>
             </li>
           }

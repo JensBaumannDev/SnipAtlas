@@ -1,6 +1,13 @@
-<header class="stage" data-theme="dark">
+<header class="page-head">
+  <span class="page-head__icon page-head__icon--glossary" aria-hidden="true">
+    <svg [lucideIcon]="bellIcon" class="icon"></svg>
+  </span>
   <h1>{{ 'pages.news' | translate }}</h1>
-  <p class="news__lead">{{ 'news.lead' | translate }}</p>
+  <p class="page-head__lead">{{ 'news.lead' | translate }}</p>
 </header>
 
-<app-news-log command="snipatlas log --all" [items]="items()" />
+<div class="surface">
+  <div class="surface__inner surface__inner--narrow">
+    <app-news-log [items]="items()" />
+  </div>
+</div>

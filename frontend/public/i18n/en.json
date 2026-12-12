@@ -15,11 +15,10 @@
     "settings": "Settings",
     "menu": "Menu",
     "overview": "Go to overview",
-    "subtopics": "Subfolders",
     "allSubtopics": "All",
     "empty": "There are no topics in this section yet.",
-    "topics": "Topics",
-    "showTopics": "Show topics in {{area}}"
+    "showTopics": "Show topics in {{area}}",
+    "filter": "Filter"
   },
   "pages": {
     "commands": "Commands",
@@ -64,6 +63,7 @@
     "hint": "Sign in to save commands as favourites and find them here again."
   },
   "search": {
+    "open": "Open search",
     "label": "Search commands, basics, terms, guides and error messages",
     "placeholder": "Search …",
     "ctrl": "Ctrl",
@@ -252,7 +252,11 @@
     "languageEn": "English",
     "lead": "Apply to this browser and are saved here.",
     "osHint": "Which variant is shown for terminal commands.",
-    "languageHint": "Language of the interface. Automatic follows your browser, otherwise English."
+    "languageHint": "Language of the interface. Automatic follows your browser, otherwise English.",
+    "account": {
+      "title": "More with an account",
+      "text": "Accent color, favorites and progress on every device."
+    }
   },
   "commands": {
     "lead": "Terminal commands to copy, from Git and npm to Angular, Django and Docker. Each entry briefly says what you need it for.",
@@ -304,6 +308,8 @@
     "progressComplete": "All {{total}} steps done",
     "progressLabel": "Progress",
     "progressOf": "Progress: {{title}}",
+    "stepCount": "{{count}} steps",
+    "stepCountOne": "1 step",
     "done": "Done",
     "markDone": "Step {{number}} done: {{title}}",
     "reset": "Reset",
@@ -383,7 +389,8 @@
     "expandAll": "Expand all",
     "collapseAll": "Collapse all",
     "moreIn": "More in {{name}}",
-    "openPage": "Open as page"
+    "openPage": "Open as page",
+    "more": "Learn more"
   },
   "favorites": {
     "label": "Save as favourite",
@@ -398,19 +405,14 @@
     "concept": "Explanation",
     "error": "Error message",
     "step": "Guide step",
-    "guide": "Troubleshooting",
-    "term": "Term"
+    "guide": "Troubleshooting"
   },
   "code": {
     "copy": "Copy",
     "copied": "Copied",
     "copiedStatus": "Copied to clipboard"
   },
-  "outline": {
-    "title": "On this page"
-  },
   "home": {
-    "title": "Reference for web development",
     "lead": "Find the command you need, understand error messages and build your own project step by step.",
     "areas": {
       "label": "Areas at a glance",
@@ -419,18 +421,56 @@
       "commands": "Git, terminal and Docker",
       "concepts": "Concepts with code examples",
       "blueprints": "Projects step by step",
-      "debugging": "Causes and fixes"
-    },
-    "news": {
-      "title": "New on SnipAtlas",
-      "all": "All updates"
+      "debugging": "Causes and fixes",
+      "title": "What do you need right now?",
+      "lead": "Six sections, all for frontend, backend and tools."
     },
     "guide": {
       "continue": "Continue: {{title}}",
       "progress": "{{done}} of {{total}} steps"
+    },
+    "chipsLabel": "Popular searches",
+    "more": "More info",
+    "commandsTile": {
+      "text": "For Git, npm, Angular, Django and Docker, each with a sentence on what you need it for.",
+      "start": "Start with Git"
+    },
+    "glossaryTile": {
+      "text": "Web development terms in plain words, linked right in the text."
+    },
+    "help": {
+      "title": "More help",
+      "errors": {
+        "title": "Error messages",
+        "text": "The most common messages per topic, with cause and fix."
+      },
+      "ai": {
+        "title": "Coding with AI",
+        "text": "How to ask good questions and check answers instead of copying blindly."
+      },
+      "faq": {
+        "title": "FAQ",
+        "text": "Answers about your account, the content and My project."
+      },
+      "request": {
+        "title": "Send a request",
+        "text": "Something missing or wrong? Write to us, the answer will then be in your profile."
+      },
+      "favorites": {
+        "title": "Favorites and progress",
+        "text": "With an account you can save entries and see how far you are."
+      },
+      "news": {
+        "title": "News",
+        "text": "What was added to SnipAtlas recently."
+      }
     }
   },
   "footer": {
+    "lookup": "Look up",
+    "learn": "Learn",
+    "account": "Account",
+    "about": "About SnipAtlas",
     "label": "Links and contact",
     "vscodeTheme": "Download VS Code theme"
   },
@@ -552,7 +592,13 @@
     },
     "moreBefore": "Your question isn't here? Write to me through the",
     "moreLink": "request form",
-    "moreAfter": "."
+    "moreAfter": ".",
+    "groupsLabel": "Question topics",
+    "more": {
+      "title": "Your question isn't here?",
+      "text": "Write to us, you'll then find the answer in your profile.",
+      "action": "Send a request"
+    }
   },
   "legal": {
     "updated": "Last updated: November 2026",
@@ -806,15 +852,14 @@
       "progress": "You set up Django and started your server on port 8000. Check off the step and leave yourself a note with the port number. When you return, your overview shows the next unfinished step and you can revisit your note."
     },
     "nextStep": "Up next: {{title}}",
+    "nextLead": "Step {{number}} of {{total}} · {{phase}}",
     "allDone": "All done",
     "overview": "Overview",
     "changeChoice": "Change choice",
     "phaseCount": "{{done}} of {{total}}",
-    "stepOf": "Step {{number}} of {{total}}",
     "missing": "This step is not part of your roadmap. Set up your project or go back to the overview.",
     "toStep": "To the step",
     "untracked": "not in Git",
-    "pager": "Previous and next step",
     "change": {
       "new": "new",
       "changed": "changed",
@@ -884,5 +929,11 @@
       "empty": "This folder is still empty.",
       "toStepFor": "Go to the step for {{name}}"
     }
+  },
+  "areaInfo": {
+    "title": "Good to know"
+  },
+  "areaTopics": {
+    "title": "All topics"
   }
 }

@@ -4,29 +4,22 @@
   display: block;
 }
 
-// Header
-.guide-detail__lead {
-  max-width: rem(720);
-  font-size: $font-size-lg;
-  color: var(--muted);
-}
-
 // Body
 .guide-detail__body {
-  @include page-body(0);
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm + $space-xs;
 }
 
 // Roadmap hint
 .guide-detail__roadmap {
+  @include card;
+
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: $space-md $space-lg;
   align-items: center;
   padding: $space-xl;
-  margin-bottom: $space-lg;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent);
-  border-radius: $radius-card;
 }
 
 .guide-detail__roadmap-badge {
@@ -50,14 +43,13 @@
 }
 
 .guide-detail__roadmap-eyebrow {
+  font-size: $font-size-base;
   font-weight: $font-weight-semibold;
   color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .guide-detail__roadmap-title {
-  font-size: $font-size-xl;
+  font-size: $font-size-card;
   font-weight: $font-weight-bold;
   line-height: $line-height-tight;
   color: var(--ink);
@@ -92,20 +84,9 @@
   color: var(--accent);
 }
 
-.guide-detail__roadmap-link {
-  font-weight: $font-weight-semibold;
-  color: var(--on-accent);
-  background: var(--accent);
-
-  &:hover {
-    color: var(--bg);
-    background: var(--ink);
-  }
-}
-
 // Project
 .guide-detail__project {
-  @include card-surface;
+  @include card;
 
   display: flex;
   flex-direction: column;
@@ -114,7 +95,7 @@
 }
 
 .guide-detail__project-title {
-  font-size: $font-size-xl;
+  font-size: $font-size-card;
   font-weight: $font-weight-bold;
   line-height: $line-height-tight;
 }
@@ -128,38 +109,21 @@
 // Progress
 .guide-detail__progress {
   position: sticky;
-  top: calc($topbar-height + 1px);
+  top: $sticky-top;
   z-index: $z-sticky;
-  container-type: scroll-state;
-
-  &:not(:first-child) {
-    margin-top: $space-lg;
-  }
+  padding-block: $space-sm;
+  background: var(--surface);
 }
 
 .guide-detail__progress-inner {
+  @include card;
+
   display: flex;
   flex-wrap: wrap;
   gap: $space-sm $space-md;
   align-items: center;
   min-height: calc($control-height + 2 * $space-sm);
-  padding: $space-sm $space-xs;
-  border-bottom: 1px solid var(--line);
-  transition: background var(--duration-fast);
-}
-
-@container scroll-state(stuck: top) {
-  .guide-detail__progress-inner {
-    background: var(--chrome);
-    backdrop-filter: blur(12px);
-  }
-}
-
-@supports not (container-type: scroll-state) {
-  .guide-detail__progress-inner {
-    background: var(--chrome);
-    backdrop-filter: blur(12px);
-  }
+  padding: $space-sm $space-lg;
 }
 
 .guide-detail__bar {
@@ -169,6 +133,9 @@
 
 // Steps
 .guide-detail__steps {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm + $space-xs;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -200,7 +167,7 @@
     margin-top: rem(3);
   }
 
-  .guide-detail__roadmap-link {
+  .guide-detail__roadmap .btn {
     justify-self: start;
   }
 

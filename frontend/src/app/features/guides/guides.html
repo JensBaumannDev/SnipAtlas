@@ -10,40 +10,50 @@
     <p class="topic-page__meta">
       {{ (count === 1 ? 'guides.countOne' : 'guides.count') | translate: { count: count } }}
     </p>
+    @if (paths.isAi(topic.slug)) {
+      <app-kind-tabs [topic]="topic.slug" />
+    }
   </app-topic-header>
 
-  @if (paths.isAi(topic.slug)) {
-    <app-kind-tabs [topic]="topic.slug" />
-  }
-
-  <section class="topic-page__section" aria-labelledby="guides-heading">
-    <h2 class="topic-page__section-title" id="guides-heading">
-      {{ 'pages.blueprints' | translate }}
-    </h2>
-    <ul class="topic-page__list" role="list">
-      @for (blueprint of topicBlueprints(); track blueprint.slug) {
-        <li class="guides__item" [id]="blueprint.slug">
-          <h3 class="guides__title">
+  <section class="surface" aria-labelledby="guides-heading">
+    <div class="surface__inner surface__inner--narrow">
+      <h2 class="visually-hidden" id="guides-heading">{{ 'pages.blueprints' | translate }}</h2>
+      <ul class="card-grid guides__grid" role="list">
+        @for (blueprint of topicBlueprints(); track blueprint.slug) {
+          @let done = progress.doneCount(blueprint);
+          @let total = blueprint.steps.length;
+          <li [id]="blueprint.slug" class="guides__item">
             <a
-              class="guides__link"
+              class="card card--link card-teaser"
               [routerLink]="[paths.path('blueprints', topic.slug), blueprint.topic, blueprint.slug]"
-              >{{ blueprint.title }}</a
             >
-          </h3>
-          <p class="guides__summary">{{ blueprint.summary }}</p>
-          <app-progress-bar
-            [done]="progress.doneCount(blueprint)"
-            [total]="blueprint.steps.length"
-            [label]="'guides.progressOf' | translate: { title: blueprint.title }"
-          />
-        </li>
-      } @empty {
-        <li class="topic-page__empty">{{ 'guides.empty' | translate }}</li>
-      }
-    </ul>
+              <h3 class="card-teaser__title">{{ blueprint.title }}</h3>
+              <span class="card-teaser__text">{{ blueprint.summary }}</span>
+              <span class="guides__meta">
+                @if (done) {
+                  <app-progress-bar
+                    [done]="done"
+                    [total]="total"
+                    [label]="'guides.progressOf' | translate: { title: blueprint.title }"
+                  />
+                } @else {
+                  {{
+                    (total === 1 ? 'guides.stepCountOne' : 'guides.stepCount')
+                      | translate: { count: total }
+                  }}
+                }
+              </span>
+            </a>
+          </li>
+        } @empty {
+          <li class="topic-page__empty">{{ 'guides.empty' | translate }}</li>
+        }
+      </ul>
+    </div>
   </section>
 } @else {
   <app-area-intro
+    area="blueprints"
     heading="pages.blueprints"
     lead="guides.lead"
     [summary]="'guides.summary' | translate: summary()"

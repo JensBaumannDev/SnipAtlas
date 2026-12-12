@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideDynamicIcon } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
-import { chevronDownIcon } from '../../core/ui/icons';
+import { chevronDownIcon, circleQuestionIcon } from '../../core/ui/icons';
 
 interface FaqGroup {
   id: string;
@@ -24,5 +24,6 @@ const GROUPS: FaqGroup[] = [
 })
 export class Faq {
   protected readonly chevronDownIcon = chevronDownIcon;
+  protected readonly questionIcon = circleQuestionIcon;
   protected readonly groups = GROUPS;
 }

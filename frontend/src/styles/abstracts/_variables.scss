@@ -1,7 +1,12 @@
 @use 'functions' as *;
 
 // Fonts
-$font-sans: 'Urbanist Variable', -apple-system, 'Segoe UI', system-ui, sans-serif;
+$font-sans:
+  'Urbanist Variable',
+  -apple-system,
+  'Segoe UI',
+  system-ui,
+  sans-serif;
 $font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', consolas, monospace;
 
 // Font sizes
@@ -9,7 +14,22 @@ $font-size-base: rem(16);
 $font-size-lg: rem(18);
 $font-size-xl: rem(20);
 $font-size-xxl: rem(26);
-$font-size-brand: rem(32);
+
+// Type scale
+$font-size-body: rem(17);
+$font-size-lead: rem(21);
+$font-size-lead-mobile: rem(19);
+$font-size-card: rem(21);
+$font-size-section: rem(36);
+$font-size-section-mobile: rem(30);
+$font-size-band: rem(44);
+$font-size-band-mobile: rem(36);
+$font-size-title: rem(56);
+$font-size-title-mobile: rem(44);
+$font-size-title-small: rem(36);
+$font-size-title-tiny: rem(30);
+$font-size-brand-hero: rem(60);
+$font-size-logo: rem(22);
 
 // Font weights
 $font-weight-book: 400;
@@ -19,6 +39,8 @@ $font-weight-bold: 700;
 
 // Line heights
 $line-height-none: 1;
+$line-height-title: 1.05;
+$line-height-lead: 1.4;
 $line-height-heading: 1.1;
 $line-height-tight: 1.2;
 $line-height-base: 1.55;
@@ -27,6 +49,8 @@ $line-height-code: 1.7;
 // Letter spacing
 $letter-spacing-heading: -0.05em;
 $letter-spacing-tight: -0.02em;
+$letter-spacing-title: -0.025em;
+$letter-spacing-section: -0.015em;
 
 // Spacing
 $space-xs: rem(4);
@@ -35,7 +59,24 @@ $space-md: rem(16);
 $space-lg: rem(24);
 $space-xl: rem(32);
 $space-xxl: rem(48);
-$space-section: rem(80);
+
+// Surfaces
+$surface-gap: rem(12);
+$surface-padding-top: rem(72);
+$surface-padding-bottom: rem(80);
+$surface-padding-top-mobile: rem(56);
+$surface-padding-bottom-mobile: rem(64);
+$head-padding-top: rem(72);
+$head-padding-bottom: rem(64);
+$head-padding-top-mobile: rem(56);
+$head-padding-bottom-mobile: rem(48);
+$head-lead-width: rem(640);
+$head-icon-size: rem(72);
+$wrap-max-width: rem(1200);
+$article-max-width: rem(820);
+$wrap-padding: rem(32);
+$wrap-padding-mobile: rem(20);
+$card-lift: -3px;
 
 // Radii
 $radius-xs: rem(4);
@@ -44,6 +85,8 @@ $radius-md: rem(8);
 $radius-lg: rem(10);
 $radius-xl: rem(12);
 $radius-card: rem(16);
+$radius-icon: rem(18);
+$radius-surface-card: rem(20);
 $radius-pill: rem(999);
 
 // Opacity
@@ -53,37 +96,33 @@ $opacity-disabled: 0.5;
 $bp-tiny: 369px;
 $bp-small: 480px;
 $bp-mobile: 820px;
-$bp-nav: 1480px;
-$bp-wide: 1600px;
+$bp-nav: 1240px;
 
 // Layout
-$topbar-height: rem(72);
-$outline-width: rem(248);
-$content-max-width: rem(2560);
-$topic-label-width: rem(220);
-$topic-list-width: rem(960);
-$topic-section-width: calc(#{$topic-label-width} + #{$space-xl} + #{$topic-list-width});
+$topbar-height: rem(56);
+$sticky-top: var(--topbar-actual-height, #{$topbar-height});
+$anchor-offset: calc(#{$sticky-top} + #{$space-lg});
 $area-menu-max-width: rem(1180);
 $area-teaser-width: rem(260);
-$hero-padding-y: rem(96);
-$hero-min-height: rem(546);
-$hero-min-height-mobile: rem(440);
-$hero-title-size: rem(56);
 $hero-title-width: rem(860);
 
 // Controls
 $control-height: rem(44);
 $control-padding-x: rem(14);
-$topbar-search-width: rem(200);
-$nav-link-padding-x: rem(12);
+$pill-height: rem(40);
+$pill-height-small: rem(36);
+$pill-padding-x: rem(18);
+$chip-height: rem(38);
+$search-pill-height: rem(56);
+$search-pill-height-small: rem(52);
+$search-pill-width: rem(640);
+$footer-column-gap: rem(24);
 $search-results-width: rem(440);
-$search-expanded-width: rem(480);
 $search-shortcut-space: rem(112);
 $textarea-min-height: rem(110);
 $textarea-max-height: rem(280);
 
 // Z-index layers
-$z-background: -1;
 $z-sticky: 15;
 $z-topbar: 20;
 $z-menu: 30;

@@ -1,0 +1,190 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+// Phase
+.project-phase {
+  @include card;
+
+  padding: $space-lg;
+  interpolate-size: allow-keywords;
+
+  &::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height var(--duration) var(--ease),
+      content-visibility var(--duration) var(--ease) allow-discrete;
+  }
+
+  &[open]::details-content {
+    height: auto;
+  }
+}
+
+.project-phase__summary {
+  display: flex;
+  gap: $space-md;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover .project-phase__title {
+    color: var(--accent);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.project-phase__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project-phase__title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: var(--ink);
+  transition: color var(--duration-fast);
+
+  .project-phase[open] & {
+    color: var(--accent-strong);
+  }
+}
+
+.project-phase__count {
+  color: var(--muted);
+}
+
+.project-phase__description {
+  max-width: rem(720);
+  padding-top: $space-md;
+  color: var(--text);
+}
+
+// Steps
+.project-phase__steps {
+  display: flex;
+  flex-direction: column;
+  gap: rem(2);
+  padding: 0;
+  margin: $space-sm 0 0;
+  list-style: none;
+}
+
+.project-phase__step {
+  scroll-margin-top: calc($anchor-offset + rem(80));
+
+  &--done .project-phase__step-title {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  &--open {
+    padding-bottom: $space-md;
+    margin-block: $space-sm;
+    border-block: 1px solid var(--line);
+  }
+}
+
+.project-phase__step-head {
+  display: grid;
+  grid-template-columns: rem(24) minmax(0, 1fr);
+  gap: $space-md;
+  align-items: center;
+}
+
+.project-phase__check {
+  display: grid;
+  place-items: center;
+  width: rem(24);
+  height: rem(24);
+  padding: 0;
+  color: var(--on-accent);
+  cursor: pointer;
+  background: var(--card);
+  border: 1.5px solid var(--muted);
+  border-radius: rem(6);
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  .project-phase__step--done & {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+.project-phase__check-icon {
+  width: rem(16);
+  height: rem(16);
+}
+
+.project-phase__step-toggle {
+  display: flex;
+  gap: $space-md;
+  align-items: center;
+  width: 100%;
+  min-height: $control-height;
+  padding: $space-xs 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  &:hover .project-phase__step-title {
+    color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline-offset: 2px;
+  }
+}
+
+.project-phase__step-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: $font-weight-medium;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  transition: color var(--duration-fast);
+
+  .project-phase__step--open & {
+    font-weight: $font-weight-semibold;
+    color: var(--accent-strong);
+  }
+}
+
+.project-phase__step-body {
+  padding: $space-sm 0 0 calc(#{rem(24)} + #{$space-md});
+}
+
+/* #region RESPONSIVE */
+@include small {
+  .project-phase {
+    padding: $space-md;
+  }
+
+  .project-phase__step-body {
+    padding-left: 0;
+  }
+}
+
+/* #endregion */

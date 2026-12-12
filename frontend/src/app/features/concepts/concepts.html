@@ -17,53 +17,61 @@
         (count === 1 ? 'concepts.conceptCountOne' : 'concepts.conceptCount')
           | translate: { count: count }
       }}
+      @if (count) {
+        <span aria-hidden="true">·</span>
+        <button class="topic-page__toggle" type="button" (click)="listing.toggleAll()">
+          {{ (listing.allExpanded() ? 'item.collapseAll' : 'item.expandAll') | translate }}
+        </button>
+      }
     </p>
-    @if (count) {
-      <button class="btn btn--ghost" type="button" (click)="listing.toggleAll()">
-        {{ (listing.allExpanded() ? 'item.collapseAll' : 'item.expandAll') | translate }}
-      </button>
+    @if (paths.isAi(topic.slug)) {
+      <app-kind-tabs [topic]="topic.slug" />
+    }
+    @if (listing.tabs().length > 1) {
+      <app-subtopic-tabs
+        [path]="[paths.path('concepts', topic.slug), topic.slug]"
+        [subtopics]="listing.tabs()"
+      />
     }
   </app-topic-header>
 
-  @if (paths.isAi(topic.slug)) {
-    <app-kind-tabs [topic]="topic.slug" />
-  }
-
-  @if (listing.tabs().length > 1) {
-    <app-subtopic-tabs
-      [path]="[paths.path('concepts', topic.slug), topic.slug]"
-      [subtopics]="listing.tabs()"
-    />
-  }
-
-  @for (section of listing.sections(); track section.subtopic.slug) {
-    <section class="topic-page__section" [class.topic-page__section--plain]="subtopic">
-      @if (!subtopic) {
-        <h2 class="topic-page__section-title" [id]="section.subtopic.slug">
-          <a
-            class="topic-page__section-link"
-            [routerLink]="[paths.path('concepts', topic.slug), topic.slug, section.subtopic.slug]"
-          >
-            {{ section.subtopic.name }}
-          </a>
-        </h2>
+  <div class="surface">
+    <div class="surface__inner surface__inner--narrow">
+      @for (section of listing.sections(); track section.subtopic.slug) {
+        <section class="topic-page__section">
+          @if (!subtopic) {
+            <h2 class="topic-page__section-title" [id]="section.subtopic.slug">
+              <a
+                class="topic-page__section-link"
+                [routerLink]="[
+                  paths.path('concepts', topic.slug),
+                  topic.slug,
+                  section.subtopic.slug,
+                ]"
+              >
+                {{ section.subtopic.name }}
+              </a>
+            </h2>
+          }
+          <div class="topic-page__list">
+            @for (concept of section.items; track concept.slug) {
+              <app-concept-card
+                [concept]="concept"
+                [level]="subtopic ? 2 : 3"
+                [expanded]="listing.expanded.has(concept.slug)"
+                (expandedChange)="listing.expanded.set(concept.slug, $event)"
+              />
+            }
+          </div>
+        </section>
+      } @empty {
+        <p class="topic-page__empty">{{ 'concepts.empty' | translate }}</p>
       }
-      <div class="topic-page__list">
-        @for (concept of section.items; track concept.slug) {
-          <app-concept-card
-            [concept]="concept"
-            [level]="subtopic ? 2 : 3"
-            [expanded]="listing.expanded.has(concept.slug)"
-            (expandedChange)="listing.expanded.set(concept.slug, $event)"
-          />
-        }
-      </div>
-    </section>
-  } @empty {
-    <p class="topic-page__empty">{{ 'concepts.empty' | translate }}</p>
-  }
+    </div>
+  </div>
 } @else {
   <app-area-intro
+    area="concepts"
     heading="pages.concepts"
     lead="concepts.lead"
     [summary]="'concepts.summary' | translate: summary()"

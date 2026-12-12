@@ -1,50 +1,32 @@
 @use 'abstracts' as *;
 
 :host {
-  display: flex;
-  flex-direction: column;
-  gap: $space-xl;
-  width: 100%;
-  max-width: rem(960);
-  margin-inline: auto;
+  display: block;
 }
 
-// Intro
-
-.faq__lead {
-  max-width: rem(720);
-  font-size: $font-size-lg;
-  color: var(--muted);
+// Head
+.faq__nav {
+  margin-top: $space-sm;
 }
 
 // Groups
-.faq__group {
-  display: flex;
-  flex-direction: column;
-  gap: $space-md;
-}
-
 .faq__heading {
-  font-size: $font-size-lg;
-  color: var(--accent);
+  scroll-margin-top: $anchor-offset;
 }
 
 .faq__list {
   display: flex;
   flex-direction: column;
-  gap: $space-sm;
+  gap: $space-xs;
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
-// Card
-.faq__card {
+// Item
+.faq__item {
   interpolate-size: allow-keywords;
-  background: var(--hover);
-  border: 1px solid var(--line);
-  border-radius: $radius-xl;
-  transition: border-color var(--duration-fast);
+  padding-inline: $space-md;
 
   &::details-content {
     height: 0;
@@ -54,21 +36,14 @@
       content-visibility var(--duration) var(--ease) allow-discrete;
   }
 
-  &:hover {
-    border-color: var(--muted);
-  }
-
   &[open] {
-    border-color: var(--accent);
+    padding-bottom: $space-sm;
+    margin-block: $space-sm;
+    border-block: 1px solid var(--line);
   }
 
   &[open]::details-content {
     height: auto;
-  }
-
-  &[open] .faq__chevron {
-    color: var(--accent);
-    transform: rotate(180deg);
   }
 }
 
@@ -77,56 +52,40 @@
   gap: $space-md;
   align-items: center;
   min-height: $control-height;
-  padding: $space-md $space-lg;
+  padding-block: rem(12);
   cursor: pointer;
   list-style: none;
-  border-radius: $radius-xl;
 
   &::-webkit-details-marker {
     display: none;
   }
 
+  &:hover .faq__question-text {
+    color: var(--accent);
+  }
+
   &:focus-visible {
-    @include focus-ring;
+    outline-offset: 2px;
   }
 }
 
 .faq__question-text {
   flex: 1;
   min-width: 0;
+  font-size: $font-size-lg;
   font-weight: $font-weight-semibold;
   line-height: $line-height-tight;
+  color: var(--ink);
   overflow-wrap: anywhere;
-}
+  transition: color var(--duration-fast);
 
-.faq__chevron {
-  flex: none;
-  width: rem(20);
-  height: rem(20);
-  color: var(--muted);
-  transition: transform var(--duration) var(--ease);
+  .faq__item[open] & {
+    color: var(--accent-strong);
+  }
 }
 
 .faq__answer {
-  padding: 0 $space-lg $space-lg;
-  color: var(--muted);
+  padding-bottom: $space-md;
+  color: var(--text);
   hyphens: auto;
 }
-
-// More
-.faq__more {
-  color: var(--muted);
-}
-
-/* #region RESPONSIVE */
-@include small {
-  .faq__question {
-    padding: $space-md;
-  }
-
-  .faq__answer {
-    padding: 0 $space-md $space-md;
-  }
-}
-
-/* #endregion */

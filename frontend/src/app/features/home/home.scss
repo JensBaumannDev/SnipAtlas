@@ -1,155 +1,232 @@
 @use 'abstracts' as *;
 
 :host {
+  display: block;
+}
+
+// Head
+.home__head {
+  padding-top: rem(96);
+  padding-bottom: rem(88);
+}
+
+.home__brand {
   display: flex;
-  flex-direction: column;
-  gap: $space-xxl;
-  padding-bottom: $space-xl;
-}
-
-// Hero
-.home__hero {
-  margin-bottom: 0;
-}
-
-.home__lead {
-  max-width: rem(640);
-  font-size: $font-size-lg;
-  color: var(--muted);
-}
-
-.home__search {
-  width: 100%;
-  max-width: rem(640);
-  margin-top: $space-sm;
-  text-align: left;
-}
-
-// Project
-.home__project {
-  @include card-surface;
-
-  display: grid;
-  gap: $space-sm;
-  justify-items: center;
-  padding: $space-xl $space-lg;
-  text-align: center;
-}
-
-.home__eyebrow {
-  font-size: $font-size-base;
-  font-weight: $font-weight-semibold;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.home__heading {
-  font-size: $font-size-xxl;
-  line-height: $line-height-heading;
-  text-wrap: balance;
-}
-
-.home__text {
-  max-width: 70ch;
-  font-size: $font-size-lg;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-
-.home__points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-sm $space-lg;
+  gap: rem(18);
+  align-items: center;
   justify-content: center;
-  padding: 0;
-  margin: $space-sm 0;
+  font-size: $font-size-brand-hero;
+}
+
+.home__mark {
+  width: rem(60);
+  height: rem(60);
+  background: var(--brand-gradient);
+}
+
+.home__accent {
+  color: transparent;
+  background: var(--brand-gradient);
+  background-clip: text;
+}
+
+.home__chips {
+  margin-top: $space-sm;
+}
+
+// Areas
+.home__guide {
+  margin-top: $space-xl;
+}
+
+// Tiles
+.home__tile {
+  position: relative;
+  align-items: center;
+  min-height: rem(620);
+  padding: rem(60) $wrap-padding;
+  overflow: clip;
+  text-align: center;
+
+  > :not(.home__cloud) {
+    position: relative;
+  }
+}
+
+.home__tile-title {
+  font-size: $font-size-band;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.home__tile-text {
+  max-width: rem(460);
+  font-size: $font-size-lead;
+  color: var(--text);
+}
+
+.home__logos {
+  display: grid;
+  grid-template-columns: repeat(4, rem(96));
+  gap: $space-lg rem(28);
+  justify-content: center;
+  padding: $space-xl 0 rem(24);
+  margin: auto 0;
   list-style: none;
 }
 
-.home__point {
+.home__logo-item {
   display: flex;
-  gap: $space-xs;
-  align-items: center;
-  font-weight: $font-weight-medium;
-  text-align: left;
-}
-
-.home__point-icon {
-  flex: none;
-  width: rem(20);
-  height: rem(20);
-  color: var(--accent);
-}
-
-.home__project-actions {
-  display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: $space-sm;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  border-radius: rem(24);
 
-  &:has(.project-delete--open) .home__project-button {
-    display: none;
+  &:focus-visible {
+    @include focus-ring;
   }
 }
 
-.home__project-button {
-  font-weight: $font-weight-semibold;
-  color: var(--on-accent);
-  background: var(--accent);
+li:nth-child(even) > .home__logo-item {
+  transform: translateY(rem(24));
+}
 
-  &:hover {
-    color: var(--bg);
-    background: var(--ink);
+.home__logo-tile {
+  display: grid;
+  place-items: center;
+  width: rem(88);
+  height: rem(88);
+  background: var(--card);
+  border-radius: rem(24);
+  transition:
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+
+  .home__logo-item:hover & {
+    box-shadow: var(--card-shadow);
+    transform: translateY($card-lift) scale(1.05);
   }
 }
 
-// News
-.home__project,
-app-area-links,
-.home__news {
-  width: 100%;
-  max-width: rem(1080);
-  margin-inline: auto;
+.home__logo {
+  width: rem(48);
+  height: rem(48);
 }
 
-.home__news-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-xs $space-md;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: $space-md;
-}
-
-.home__news-title {
+.home__logo-name {
   font-size: $font-size-base;
-  font-weight: $font-weight-semibold;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: $font-weight-medium;
+  color: var(--text);
+  transition: color var(--duration-fast);
+
+  .home__logo-item:hover & {
+    color: var(--accent);
+  }
 }
 
-.home__news-all {
-  @include text-link;
+.home__cloud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 
-  font-weight: $font-weight-semibold;
+.home__word {
+  position: absolute;
+  font-weight: $font-weight-bold;
+  color: var(--accent);
+  white-space: nowrap;
+  opacity: var(--word-opacity);
+  animation: home-glow 8s ease-in-out infinite;
+}
+
+@keyframes home-glow {
+  0%,
+  100% {
+    opacity: 0.04;
+  }
+
+  50% {
+    opacity: var(--word-opacity);
+  }
+}
+
+// Cards
+.home__card-icon {
+  display: grid;
+  place-items: center;
+  width: rem(48);
+  height: rem(48);
+  margin-bottom: $space-xs;
+  color: var(--card-color);
+  background: color-mix(in srgb, var(--card-color) 12%, transparent);
+  border-radius: rem(14);
+
+  .icon {
+    width: rem(24);
+    height: rem(24);
+  }
 }
 
 /* #region RESPONSIVE */
 @include mobile {
-  :host {
-    gap: $space-xl;
+  .home__head {
+    padding-top: rem(64);
+    padding-bottom: rem(56);
   }
 
-  .home__project {
-    padding: $space-lg $space-md;
+  .home__brand {
+    gap: $space-sm + $space-xs;
+    font-size: $font-size-title-mobile;
   }
 
-  .home__points {
-    flex-direction: column;
-    align-items: flex-start;
+  .home__mark {
+    width: rem(44);
+    height: rem(44);
+  }
+
+  .home__tile {
+    min-height: 0;
+    padding: rem(48) $wrap-padding-mobile;
+  }
+
+  .home__words {
+    min-height: rem(360);
+  }
+
+  .home__tile-title {
+    font-size: $font-size-band-mobile;
+  }
+
+  .home__tile-text {
+    font-size: $font-size-lead-mobile;
+  }
+}
+
+@include small {
+  .home__brand {
+    font-size: $font-size-title-small;
+  }
+
+  .home__mark {
+    width: rem(36);
+    height: rem(36);
+  }
+
+  .home__logos {
+    grid-template-columns: repeat(2, rem(96));
+    gap: $space-md $space-xl;
+  }
+}
+
+@include tiny {
+  .home__brand {
+    font-size: $font-size-title-tiny;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__word {
+    animation: none;
   }
 }
 

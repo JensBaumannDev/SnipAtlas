@@ -18,7 +18,13 @@ import { LucideDynamicIcon, LucideIconData } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiError, ErrorText, formErrorText, toApiError } from '../../core/http/api-error';
 import { ContactRequest, RequestKind } from '../../core/models/contact-request';
-import { bugIcon, circleCheckIcon, filePlusIcon, lightbulbIcon } from '../../core/ui/icons';
+import {
+  bugIcon,
+  circleCheckIcon,
+  filePlusIcon,
+  lightbulbIcon,
+  messageSquareIcon,
+} from '../../core/ui/icons';
 import { RequestApi } from '../../core/api/request-api';
 import { Session } from '../../core/auth/session';
 import { RequestReference } from '../../core/browser/request-reference';
@@ -92,6 +98,7 @@ export class Request {
   readonly reference = input<string>(undefined, { alias: 'bezug' });
 
   protected readonly circleCheckIcon = circleCheckIcon;
+  protected readonly requestIcon = messageSquareIcon;
   protected readonly kinds = KINDS;
   protected readonly status = signal<SendStatus>('idle');
   protected readonly submitted = signal(false);

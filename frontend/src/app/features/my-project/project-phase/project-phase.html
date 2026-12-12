@@ -1,0 +1,76 @@
+@let done = doneCount();
+@let complete = done === phase().steps.length;
+<details class="project-phase" [open]="open()">
+  <summary class="project-phase__summary">
+    <span class="step-number" [class.step-number--done]="complete" aria-hidden="true">
+      @if (complete) {
+        <svg [lucideIcon]="checkIcon" class="icon"></svg>
+      } @else {
+        {{ number() }}
+      }
+    </span>
+    <span class="project-phase__text">
+      <span class="project-phase__title">{{ phase().title }}</span>
+      <span class="project-phase__count">
+        {{ 'myProject.phaseCount' | translate: { done, total: phase().steps.length } }}
+      </span>
+    </span>
+    <svg [lucideIcon]="chevronDownIcon" class="icon round-icon" aria-hidden="true"></svg>
+  </summary>
+
+  <p class="project-phase__description">{{ phase().summary }}</p>
+  <ol class="project-phase__steps" role="list">
+    @for (step of phase().steps; track step.slug) {
+      @let key = stepKey(phase().slug, step.slug);
+      @let stepDone = project.isDone(phase().slug, step.slug);
+      @let stepOpen = expanded().has(key);
+      <li
+        class="project-phase__step"
+        [id]="key"
+        [class.project-phase__step--done]="stepDone"
+        [class.project-phase__step--open]="stepOpen"
+      >
+        <div class="project-phase__step-head">
+          <button
+            class="project-phase__check"
+            type="button"
+            [attr.aria-label]="step.title + ' – ' + ('guides.done' | translate)"
+            [attr.aria-pressed]="stepDone"
+            (click)="project.toggle(phase().slug, step.slug)"
+          >
+            @if (stepDone) {
+              <svg
+                [lucideIcon]="checkIcon"
+                class="icon project-phase__check-icon"
+                aria-hidden="true"
+              ></svg>
+            }
+          </button>
+          <button
+            class="project-phase__step-toggle"
+            type="button"
+            [attr.aria-expanded]="stepOpen"
+            [attr.aria-controls]="key + '-body'"
+            (click)="expanded().set(key, !stepOpen)"
+          >
+            <span class="project-phase__step-title">
+              {{ step.title }}
+              @if (stepDone) {
+                <span class="visually-hidden">({{ 'guides.done' | translate }})</span>
+              }
+            </span>
+            <svg [lucideIcon]="chevronDownIcon" class="icon round-icon" aria-hidden="true"></svg>
+          </button>
+        </div>
+        @if (stepOpen && refOf(step.slug); as ref) {
+          <app-project-step-body
+            class="project-phase__step-body"
+            [id]="key + '-body'"
+            [ref]="ref"
+            [key]="key"
+          />
+        }
+      </li>
+    }
+  </ol>
+</details>
