@@ -39,7 +39,7 @@
 }
 
 .guide-step__why {
-  max-width: 70ch;
+  max-width: $prose-width;
   color: var(--text);
   overflow-wrap: anywhere;
 }
@@ -58,7 +58,6 @@
   align-items: center;
   min-height: rem(40);
   padding: 0 $space-md;
-  font-family: inherit;
   font-size: $font-size-base;
   font-weight: $font-weight-semibold;
   color: var(--ink);

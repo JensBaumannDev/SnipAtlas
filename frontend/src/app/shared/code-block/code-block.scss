@@ -17,12 +17,10 @@
 }
 
 .code-block__language {
-  font-family: $font-mono;
   color: var(--code-dim);
 }
 
 .code-block__os {
-  font-family: $font-mono;
   color: var(--accent);
 }
 
@@ -68,7 +66,6 @@
 
 .code-block__code {
   display: block;
-  font-family: $font-mono;
   font-size: $font-size-base;
   line-height: $line-height-code;
   color: var(--code-ink);
