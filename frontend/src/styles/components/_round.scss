@@ -1,0 +1,51 @@
+@use 'abstracts' as *;
+
+// Round icon
+.round-icon {
+  flex: none;
+  width: rem(28);
+  height: rem(28);
+  padding: rem(6);
+  color: var(--ink);
+  background: var(--surface-card);
+  border-radius: 50%;
+  transition:
+    transform var(--duration) var(--ease),
+    color var(--duration-fast),
+    background-color var(--duration-fast);
+}
+
+[aria-expanded='true'] .round-icon,
+[open] > summary .round-icon {
+  color: var(--accent);
+  background: var(--accent-soft);
+  transform: rotate(180deg);
+}
+
+:is(a, button, summary):hover .round-icon {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+// Step number
+.step-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: rem(40);
+  height: rem(40);
+  font-weight: $font-weight-bold;
+  color: var(--ink);
+  background: var(--surface-card);
+  border-radius: 50%;
+
+  &--done {
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+
+  .icon {
+    width: rem(20);
+    height: rem(20);
+  }
+}

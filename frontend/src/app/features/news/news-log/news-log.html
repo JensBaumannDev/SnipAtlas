@@ -1,0 +1,16 @@
+<ul class="news-log__list" role="list">
+  @for (item of rows(); track item.date + item.title) {
+    <li>
+      <a class="card card--link news-log__row" [routerLink]="item.link">
+        <span class="news-log__topic">{{ item.topic }}</span>
+        <span class="news-log__title">{{ item.title }}</span>
+        <span class="news-log__meta">
+          @if (item.fresh) {
+            <span class="news-log__fresh">{{ 'news.fresh' | translate }}</span>
+          }
+          <time [attr.datetime]="item.date">{{ item.date | date: 'dd.MM.yyyy' }}</time>
+        </span>
+      </a>
+    </li>
+  }
+</ul>

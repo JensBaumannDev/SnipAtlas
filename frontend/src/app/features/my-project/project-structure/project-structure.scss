@@ -4,13 +4,6 @@
   display: block;
 }
 
-// Header
-.project-structure__lead {
-  max-width: rem(720);
-  font-size: $font-size-lg;
-  color: var(--muted);
-}
-
 // Body
 .project-structure {
   @include page-body($space-xl);
@@ -19,22 +12,10 @@
 }
 
 .project-structure__info {
-  display: flex;
-  gap: $space-sm;
-  align-items: flex-start;
   align-self: center;
-  max-width: rem(720);
-  margin: $space-lg 0 $space-md;
+  max-width: rem(640);
   color: var(--muted);
   text-align: center;
-}
-
-.project-structure__info-icon {
-  flex: none;
-  width: rem(20);
-  height: rem(20);
-  margin-top: rem(2);
-  color: var(--accent);
 }
 
 .project-structure__layout {
@@ -45,11 +26,14 @@
   width: 100%;
 }
 
-.project-structure__tree {
-  @include card-surface;
+.project-structure__tree,
+.project-structure__contents {
+  @include card;
 
-  min-width: 0;
   padding: $space-lg;
+}
+
+.project-structure__tree {
   overflow-x: auto;
 }
 
@@ -59,7 +43,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .project-structure__tree {
+  .project-structure__tree,
+  .project-structure__contents {
     padding: $space-md;
   }
 }

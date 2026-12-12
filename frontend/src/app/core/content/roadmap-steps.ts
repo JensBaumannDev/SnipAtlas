@@ -1,6 +1,4 @@
-import { Roadmap, RoadmapBlock, RoadmapStep, StepRef } from '../models/roadmap';
-import { OperatingSystem } from '../user-data/preferences';
-import { resolveOsCode } from './os-code';
+import { Roadmap, RoadmapBlock, StepRef } from '../models/roadmap';
 
 export type ProjectKind = 'frontend' | 'backend' | 'both';
 
@@ -11,17 +9,16 @@ export function stepRefs(roadmap: Roadmap): StepRef[] {
   );
 }
 
-export function findStep(refs: StepRef[], phase: string, step: string): StepRef | undefined {
+export function stepKey(phase: string, step: string): string {
+  return `${phase}--${step}`;
+}
+
+export function findStep(
+  refs: readonly StepRef[],
+  phase: string,
+  step: string,
+): StepRef | undefined {
   return refs.find((ref) => ref.phase.slug === phase && ref.step.slug === step);
-}
-
-export function firstCommand(step: RoadmapStep, os: OperatingSystem): string | undefined {
-  const command = step.code.find((code) => code.kind === 'command');
-  return command ? resolveOsCode(command.code, os).code.split('\n')[0] : undefined;
-}
-
-export function newPaths(step: RoadmapStep): string[] {
-  return step.paths.filter((path) => path.change === 'new').map((path) => path.path);
 }
 
 export function kindOf(blocks: readonly RoadmapBlock[], chosen: readonly string[]): ProjectKind {

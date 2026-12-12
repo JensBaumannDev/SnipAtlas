@@ -5,73 +5,84 @@
     [parentLabel]="currentTopic()?.name ?? ('pages.blueprints' | translate)"
     [parentLink]="[paths.path('blueprints', blueprint.topic), blueprint.topic]"
   >
-    <p class="guide-detail__lead">{{ blueprint.summary }}</p>
+    <p>{{ blueprint.summary }}</p>
   </app-topic-header>
 
-  <div class="guide-detail__body">
-    @if (blueprint.inRoadmap) {
-      <aside class="guide-detail__roadmap" aria-labelledby="guide-roadmap">
-        <span class="guide-detail__roadmap-badge" aria-hidden="true">
-          <svg [lucideIcon]="routeIcon" class="icon guide-detail__roadmap-icon"></svg>
-        </span>
-        <div class="guide-detail__roadmap-body">
-          <p class="guide-detail__roadmap-eyebrow">{{ 'myProject.title' | translate }}</p>
-          <h2 class="guide-detail__roadmap-title" id="guide-roadmap">
-            {{ 'guides.roadmapTitle' | translate }}
-          </h2>
-          <p class="guide-detail__roadmap-text">{{ 'guides.roadmapHint' | translate }}</p>
-          <ul class="guide-detail__roadmap-points" role="list">
-            @for (point of roadmapPoints; track point) {
-              <li class="guide-detail__roadmap-point">
-                <svg [lucideIcon]="checkIcon" class="icon guide-detail__roadmap-check" aria-hidden="true"></svg>
-                {{ point | translate }}
-              </li>
-            }
-          </ul>
-        </div>
-        <a class="btn guide-detail__roadmap-link" routerLink="/mein-projekt">
-          {{ (myProject.project() ? 'myProject.home.continue' : 'myProject.home.start') | translate }}
-        </a>
-      </aside>
-    }
-
-    @if (projectKeys().length) {
-      <section class="guide-detail__project" aria-labelledby="guide-project">
-        <h2 class="guide-detail__project-title" id="guide-project">
-          {{ 'project.title' | translate }}
-        </h2>
-        <p class="guide-detail__project-hint">{{ 'project.hint' | translate }}</p>
-        <app-project-form [keys]="projectKeys()" />
-      </section>
-    }
-
-    <div class="guide-detail__progress">
-      <div class="guide-detail__progress-inner">
-        <app-progress-bar
-          class="guide-detail__bar"
-          [done]="doneCount()"
-          [total]="blueprint.steps.length"
-          [label]="'guides.progressLabel' | translate"
-        />
-        @if (doneCount()) {
-          <button class="btn btn--ghost" type="button" (click)="reset()">
-            {{ 'guides.reset' | translate }}
-          </button>
+  <div class="surface">
+    <div class="surface__inner surface__inner--narrow">
+      <div class="guide-detail__body">
+        @if (blueprint.inRoadmap) {
+          <aside class="guide-detail__roadmap" aria-labelledby="guide-roadmap">
+            <span class="guide-detail__roadmap-badge" aria-hidden="true">
+              <svg [lucideIcon]="routeIcon" class="icon guide-detail__roadmap-icon"></svg>
+            </span>
+            <div class="guide-detail__roadmap-body">
+              <p class="guide-detail__roadmap-eyebrow">{{ 'myProject.title' | translate }}</p>
+              <h2 class="guide-detail__roadmap-title" id="guide-roadmap">
+                {{ 'guides.roadmapTitle' | translate }}
+              </h2>
+              <p class="guide-detail__roadmap-text">{{ 'guides.roadmapHint' | translate }}</p>
+              <ul class="guide-detail__roadmap-points" role="list">
+                @for (point of roadmapPoints; track point) {
+                  <li class="guide-detail__roadmap-point">
+                    <svg
+                      [lucideIcon]="checkIcon"
+                      class="icon guide-detail__roadmap-check"
+                      aria-hidden="true"
+                    ></svg>
+                    {{ point | translate }}
+                  </li>
+                }
+              </ul>
+            </div>
+            <a class="btn btn--primary" routerLink="/mein-projekt">
+              {{
+                (myProject.project() ? 'myProject.home.continue' : 'myProject.home.start')
+                  | translate
+              }}
+            </a>
+          </aside>
         }
+
+        @if (projectKeys().length) {
+          <section class="guide-detail__project" aria-labelledby="guide-project">
+            <h2 class="guide-detail__project-title" id="guide-project">
+              {{ 'project.title' | translate }}
+            </h2>
+            <p class="guide-detail__project-hint">{{ 'project.hint' | translate }}</p>
+            <app-project-form [keys]="projectKeys()" />
+          </section>
+        }
+
+        <div class="guide-detail__progress">
+          <div class="guide-detail__progress-inner">
+            <app-progress-bar
+              class="guide-detail__bar"
+              [done]="doneCount()"
+              [total]="blueprint.steps.length"
+              [label]="'guides.progressLabel' | translate"
+            />
+            @if (doneCount()) {
+              <button class="btn btn--secondary" type="button" (click)="reset()">
+                {{ 'guides.reset' | translate }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <ol class="guide-detail__steps" role="list">
+          @for (step of blueprint.steps; track step.slug) {
+            <li>
+              <app-guide-step
+                [step]="step"
+                [number]="$index + 1"
+                [done]="isDone(step.slug)"
+                (toggled)="toggle(step.slug)"
+              />
+            </li>
+          }
+        </ol>
       </div>
     </div>
-
-    <ol class="guide-detail__steps" role="list">
-      @for (step of blueprint.steps; track step.slug) {
-        <li>
-          <app-guide-step
-            [step]="step"
-            [number]="$index + 1"
-            [done]="isDone(step.slug)"
-            (toggled)="toggle(step.slug)"
-          />
-        </li>
-      }
-    </ol>
   </div>
 }

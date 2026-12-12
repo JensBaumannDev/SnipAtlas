@@ -15,11 +15,10 @@
     "settings": "Einstellungen",
     "menu": "Menü",
     "overview": "Zur Übersicht",
-    "subtopics": "Unterordner",
     "allSubtopics": "Alle",
     "empty": "In diesem Bereich gibt es noch keine Themen.",
-    "topics": "Themen",
-    "showTopics": "Themen in {{area}} anzeigen"
+    "showTopics": "Themen in {{area}} anzeigen",
+    "filter": "Filter"
   },
   "pages": {
     "commands": "Befehle",
@@ -64,6 +63,7 @@
     "hint": "Melde dich an, um Befehle als Favoriten zu speichern und hier wiederzufinden."
   },
   "search": {
+    "open": "Suche öffnen",
     "label": "Befehle, Grundlagen, Begriffe, Anleitungen und Fehlermeldungen durchsuchen",
     "placeholder": "Suchen …",
     "ctrl": "Strg",
@@ -100,7 +100,7 @@
     "logout": "Abmelden"
   },
   "profile": {
-    "since": "Dabei seit {{date}}",
+    "since": "Mitglied seit {{date}}",
     "tabs": {
       "overview": "Übersicht",
       "requests": "Anfragen",
@@ -252,7 +252,11 @@
     "languageEn": "English",
     "lead": "Gelten für diesen Browser und werden hier gespeichert.",
     "osHint": "Welche Variante bei Terminal-Befehlen angezeigt wird.",
-    "languageHint": "Sprache der Oberfläche. Automatisch folgt deinem Browser, sonst Englisch."
+    "languageHint": "Sprache der Oberfläche. Automatisch folgt deinem Browser, sonst Englisch.",
+    "account": {
+      "title": "Mehr mit Konto",
+      "text": "Akzentfarbe, Favoriten und Fortschritt auf jedem Gerät."
+    }
   },
   "commands": {
     "lead": "Befehle fürs Terminal zum Kopieren, von Git und npm über Angular und Django bis Docker. Jeder Eintrag sagt kurz, wofür du ihn brauchst.",
@@ -304,6 +308,8 @@
     "progressComplete": "Alle {{total}} Schritte erledigt",
     "progressLabel": "Fortschritt",
     "progressOf": "Fortschritt: {{title}}",
+    "stepCount": "{{count}} Schritte",
+    "stepCountOne": "1 Schritt",
     "done": "Erledigt",
     "markDone": "Schritt {{number}} erledigt: {{title}}",
     "reset": "Zurücksetzen",
@@ -383,7 +389,8 @@
     "expandAll": "Alle aufklappen",
     "collapseAll": "Alle zuklappen",
     "moreIn": "Mehr in {{name}}",
-    "openPage": "Als eigene Seite öffnen"
+    "openPage": "Als eigene Seite öffnen",
+    "more": "Mehr erfahren"
   },
   "favorites": {
     "label": "Als Favorit merken",
@@ -398,19 +405,14 @@
     "concept": "Erklärung",
     "error": "Fehlermeldung",
     "step": "Schritt einer Anleitung",
-    "guide": "Vorgehen bei Fehlern",
-    "term": "Begriff"
+    "guide": "Vorgehen bei Fehlern"
   },
   "code": {
     "copy": "Kopieren",
     "copied": "Kopiert",
     "copiedStatus": "In die Zwischenablage kopiert"
   },
-  "outline": {
-    "title": "Auf dieser Seite"
-  },
   "home": {
-    "title": "Nachschlagewerk für Webentwicklung",
     "lead": "Hier findest du den passenden Befehl, verstehst Fehlermeldungen und baust Schritt für Schritt dein eigenes Projekt.",
     "areas": {
       "label": "Bereiche im Überblick",
@@ -419,18 +421,56 @@
       "commands": "Git, Terminal und Docker",
       "concepts": "Konzepte mit Codebeispielen",
       "blueprints": "Projekte Schritt für Schritt",
-      "debugging": "Ursachen und Lösungen"
-    },
-    "news": {
-      "title": "Neu auf SnipAtlas",
-      "all": "Alle Neuigkeiten"
+      "debugging": "Ursachen und Lösungen",
+      "title": "Was brauchst du gerade?",
+      "lead": "Sechs Bereiche, alle für Frontend, Backend und Tools."
     },
     "guide": {
       "continue": "Weitermachen: {{title}}",
       "progress": "{{done}} von {{total}} Schritten"
+    },
+    "chipsLabel": "Beliebte Suchen",
+    "more": "Weitere Infos",
+    "commandsTile": {
+      "text": "Für Git, npm, Angular, Django und Docker, jeder mit einem Satz, wofür du ihn brauchst.",
+      "start": "Mit Git anfangen"
+    },
+    "glossaryTile": {
+      "text": "Fachwörter aus der Webentwicklung in einfachen Worten, direkt im Text verlinkt."
+    },
+    "help": {
+      "title": "Weitere Hilfe",
+      "errors": {
+        "title": "Fehlermeldungen",
+        "text": "Die häufigsten Meldungen pro Thema, mit Ursache und Lösung."
+      },
+      "ai": {
+        "title": "Mit KI programmieren",
+        "text": "Wie du gute Fragen stellst und Antworten prüfst, statt blind zu kopieren."
+      },
+      "faq": {
+        "title": "Häufige Fragen",
+        "text": "Antworten zu Konto, Inhalten und Mein Projekt."
+      },
+      "request": {
+        "title": "Anfrage stellen",
+        "text": "Etwas fehlt oder stimmt nicht? Schreib uns, die Antwort steht danach in deinem Profil."
+      },
+      "favorites": {
+        "title": "Favoriten und Fortschritt",
+        "text": "Mit Konto merkst du dir Einträge und siehst, wie weit du bist."
+      },
+      "news": {
+        "title": "Neuigkeiten",
+        "text": "Was zuletzt auf SnipAtlas dazugekommen ist."
+      }
     }
   },
   "footer": {
+    "lookup": "Nachschlagen",
+    "learn": "Lernen",
+    "account": "Konto",
+    "about": "Über SnipAtlas",
     "label": "Links und Kontakt",
     "vscodeTheme": "VS-Code-Theme herunterladen"
   },
@@ -552,7 +592,13 @@
     },
     "moreBefore": "Deine Frage ist nicht dabei? Schreib mir über die",
     "moreLink": "Anfrage",
-    "moreAfter": "."
+    "moreAfter": ".",
+    "groupsLabel": "Themen der Fragen",
+    "more": {
+      "title": "Deine Frage ist nicht dabei?",
+      "text": "Schreib uns, die Antwort findest du danach in deinem Profil.",
+      "action": "Anfrage stellen"
+    }
   },
   "legal": {
     "updated": "Stand: November 2026",
@@ -806,15 +852,14 @@
       "progress": "Du hast Django eingerichtet und deinen Server auf Port 8000 gestartet. Hake den Schritt ab und notiere die Portnummer direkt dort. Beim nächsten Besuch siehst du den nächsten offenen Schritt und kannst deine Notiz wieder nachlesen."
     },
     "nextStep": "Als Nächstes: {{title}}",
+    "nextLead": "Schritt {{number}} von {{total}} · {{phase}}",
     "allDone": "Alles erledigt",
     "overview": "Übersicht",
     "changeChoice": "Auswahl ändern",
     "phaseCount": "{{done}} von {{total}}",
-    "stepOf": "Schritt {{number}} von {{total}}",
     "missing": "Diesen Schritt gibt es in deinem Fahrplan nicht. Richte dein Projekt ein oder geh zurück zur Übersicht.",
     "toStep": "Zum Schritt",
     "untracked": "nicht im Git",
-    "pager": "Vorheriger und nächster Schritt",
     "change": {
       "new": "neu",
       "changed": "geändert",
@@ -884,5 +929,11 @@
       "empty": "Dieser Ordner ist noch leer.",
       "toStepFor": "Zum Schritt für {{name}}"
     }
+  },
+  "areaInfo": {
+    "title": "Gut zu wissen"
+  },
+  "areaTopics": {
+    "title": "Alle Themen"
   }
 }

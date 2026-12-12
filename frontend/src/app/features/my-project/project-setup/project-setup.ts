@@ -6,6 +6,7 @@ import { of } from 'rxjs';
 import { RoadmapApi } from '../../../core/api/roadmap-api';
 import { ProjectKind, allowedFor, kindOf } from '../../../core/content/roadmap-steps';
 import { BlockKind, RoadmapBlock } from '../../../core/models/roadmap';
+import { routeIcon } from '../../../core/ui/icons';
 import { MyProject } from '../../../core/user-data/my-project';
 import { ProjectKey } from '../../../core/user-data/project-values';
 import { ProjectForm } from '../../../shared/project-form/project-form';
@@ -32,6 +33,7 @@ export class ProjectSetup {
   private readonly api = inject(RoadmapApi);
   private readonly project = inject(MyProject);
 
+  protected readonly headerIcon = routeIcon;
   protected readonly kinds = KINDS;
   protected readonly projectKeys: readonly ProjectKey[] = ['project', 'githubUser', 'repo'];
   protected readonly blocks = toSignal(this.api.getBlocks(), { initialValue: [] });

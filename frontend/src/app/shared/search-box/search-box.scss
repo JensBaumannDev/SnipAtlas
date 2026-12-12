@@ -10,19 +10,8 @@
 .search-box {
   position: relative;
 
-  &--bar:focus-within {
-    @include desktop {
-      position: absolute;
-      top: 0;
-      right: 0;
-      z-index: $z-menu;
-      width: min(#{$search-expanded-width}, calc(100vw - #{$space-xl}));
-      animation: search-box-grow var(--duration) var(--ease);
-    }
-  }
-
   &--hero {
-    --search-height: #{rem(60)};
+    --search-height: #{$search-pill-height};
   }
 }
 
@@ -46,6 +35,8 @@
 .search-box__input {
   padding-right: $search-shortcut-space;
   padding-left: $control-height;
+  background: var(--card);
+  border-radius: $radius-pill;
 
   &::-webkit-search-cancel-button {
     display: none;
@@ -56,7 +47,19 @@
     padding-right: $space-lg;
     padding-left: rem(60);
     font-size: $font-size-lg;
-    border-radius: $radius-xl;
+    border-color: transparent;
+    box-shadow: var(--search-shadow);
+  }
+
+  .search-box--hero.search-box--has-shortcut & {
+    padding-right: calc(#{$search-shortcut-space} + #{$space-sm});
+  }
+
+  .search-box--hero &:focus {
+    border-color: var(--accent);
+    box-shadow:
+      var(--search-shadow),
+      0 0 0 3px var(--accent-soft);
   }
 }
 
@@ -84,18 +87,30 @@
   }
 
   .search-box--has-shortcut & {
-    right: calc($search-shortcut-space - rem(8));
+    right: $search-shortcut-space;
+  }
+
+  .search-box--hero & {
+    right: $space-md;
+  }
+
+  .search-box--hero.search-box--has-shortcut & {
+    right: calc(#{$search-shortcut-space} + #{$space-sm});
   }
 }
 
 .search-box__shortcut {
   position: absolute;
   top: calc(var(--search-height, #{$control-height}) / 2);
-  right: $space-sm;
+  right: $space-md;
   display: flex;
   gap: $space-xs;
   pointer-events: none;
   transform: translateY(-50%);
+
+  .search-box--hero & {
+    right: $space-lg;
+  }
 }
 
 .search-box__key {
@@ -117,9 +132,11 @@
   z-index: $z-menu;
   width: max(100%, min(#{$search-results-width}, calc(100vw - #{$space-xl})));
   margin: 0;
+  text-align: left;
   background: var(--raised);
   border: 1px solid var(--line);
-  border-radius: $radius-lg;
+  border-radius: $radius-surface-card;
+  box-shadow: var(--card-shadow);
   animation: search-box-in var(--duration-fast) var(--ease);
 }
 
@@ -170,7 +187,7 @@
   align-items: center;
   padding: $space-xs $space-md;
   cursor: pointer;
-  border-radius: $radius-md;
+  border-radius: $radius-xl;
 
   &:hover,
   &[aria-selected='true'] {
@@ -231,12 +248,6 @@
   }
 }
 
-@keyframes search-box-grow {
-  from {
-    width: $topbar-search-width;
-  }
-}
-
 /* #region RESPONSIVE */
 @include mobile {
   .search-box__input {
@@ -258,7 +269,7 @@
 
 @include small {
   .search-box--hero {
-    --search-height: #{rem(52)};
+    --search-height: #{$search-pill-height-small};
   }
 
   .search-box--hero .search-box__icon {

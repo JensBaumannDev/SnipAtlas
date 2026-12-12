@@ -19,16 +19,15 @@
   cursor: pointer;
   background: none;
   border: 0;
-  border-bottom: 1.5px dotted var(--accent);
-  transition: color var(--duration-fast);
+  border-bottom: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  transition:
+    color var(--duration-fast),
+    border-color var(--duration-fast);
 
-  &:hover {
-    color: var(--accent);
-  }
-
+  &:hover,
   &--open {
     color: var(--accent);
-    border-bottom-style: solid;
+    border-bottom-color: var(--accent);
   }
 }
 

@@ -1,32 +1,7 @@
 @use 'abstracts' as *;
 
 :host {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(rem(260), 1fr));
-  gap: $space-md;
-  width: 100%;
-  max-width: rem(1280);
-  margin-inline: auto;
-}
+  @include surface(var(--tint-lilac));
 
-// Section
-.area-info__section {
-  @include card-surface;
-
-  display: flex;
-  flex-direction: column;
-  gap: $space-sm;
-  min-width: 0;
-  padding: $space-lg;
-  overflow-wrap: anywhere;
-}
-
-.area-info__title {
-  font-size: $font-size-xl;
-  line-height: $line-height-tight;
-  letter-spacing: -0.02em;
-}
-
-.area-info__text {
-  color: var(--text);
+  display: block;
 }

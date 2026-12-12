@@ -3,8 +3,7 @@
 :host {
   display: block;
   background: var(--code-bg);
-  border: 1px solid var(--line);
-  border-radius: $radius-xl;
+  border-radius: $radius-card;
 }
 
 // Head
@@ -14,8 +13,7 @@
   gap: $space-xs $space-md;
   align-items: center;
   min-height: rem(44);
-  padding: $space-xs $space-xs $space-xs $space-md;
-  border-bottom: 1px solid var(--line);
+  padding: $space-sm $space-sm 0 $space-md;
 }
 
 .code-block__language {
@@ -32,28 +30,29 @@
   display: flex;
   gap: $space-sm;
   align-items: center;
-  min-height: rem(36);
-  padding: 0 $space-sm;
+  min-height: $pill-height-small;
+  padding: 0 rem(14);
   margin-left: auto;
   font-size: $font-size-base;
-  font-weight: $font-weight-medium;
-  color: var(--code-dim);
+  font-weight: $font-weight-semibold;
+  color: var(--ink);
   cursor: pointer;
-  background: none;
+  background: var(--card);
   border: 0;
-  border-radius: $radius-sm;
+  border-radius: $radius-pill;
   transition:
     color var(--duration-fast),
     background var(--duration-fast);
 
   &:hover {
-    color: var(--ink);
-    background: var(--hover);
+    color: var(--on-accent);
+    background: var(--accent);
   }
 
   &--done,
   &--done:hover {
-    color: var(--ink);
+    color: var(--on-accent);
+    background: var(--accent);
   }
 }
 
@@ -63,31 +62,26 @@
 }
 
 // Code
-.code-block__scroll {
+.code-block__body {
   padding: $space-md;
-  overflow-x: auto;
-  border-radius: 0 0 $radius-xl $radius-xl;
-
-  &:focus-visible {
-    outline-offset: -2px;
-  }
 }
 
 .code-block__code {
   display: block;
-  width: max-content;
-  min-width: 100%;
   font-family: $font-mono;
   font-size: $font-size-base;
   line-height: $line-height-code;
   color: var(--code-ink);
+  overflow-wrap: anywhere;
   tab-size: 4;
-  white-space: pre;
+  white-space: pre-wrap;
 }
 
 .code-block__line {
   display: block;
   min-height: 1lh;
+  padding-left: 2ch;
+  text-indent: -2ch;
 }
 
 .code-block__prompt {

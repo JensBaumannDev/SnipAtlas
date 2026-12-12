@@ -7,8 +7,12 @@
     <p class="debug-way__summary">{{ guide.summary }}</p>
   </app-topic-header>
 
-  <div class="debug-way__body">
-    <app-debug-guide-steps [guide]="guide" />
-    <app-report-link [subject]="('report.guide' | translate) + ': ' + guide.title" />
+  <div class="surface">
+    <div class="surface__inner surface__inner--narrow">
+      <article class="article debug-way__body">
+        <app-debug-guide-steps [guide]="guide" [level]="2" />
+        <app-report-link [subject]="('report.guide' | translate) + ': ' + guide.title" />
+      </article>
+    </div>
   </div>
 }

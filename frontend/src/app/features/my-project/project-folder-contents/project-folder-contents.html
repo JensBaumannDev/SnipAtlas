@@ -23,7 +23,8 @@
     @if (folder().phase && folder().step) {
       <a
         class="folder-contents__origin"
-        [routerLink]="['/mein-projekt', folder().phase, folder().step]"
+        routerLink="/mein-projekt"
+        [fragment]="stepFragment(folder())"
       >
         {{ 'myProject.toStep' | translate }}
       </a>
@@ -60,16 +61,13 @@
         @if (child.phase && child.step) {
           <a
             class="folder-contents__step"
-            [routerLink]="['/mein-projekt', child.phase, child.step]"
+            routerLink="/mein-projekt"
+            [fragment]="stepFragment(child)"
             [attr.aria-label]="
               'myProject.structurePage.toStepFor' | translate: { name: child.name }
             "
           >
-            <svg
-              [lucideIcon]="arrowRightIcon"
-              class="folder-contents__icon"
-              aria-hidden="true"
-            ></svg>
+            <svg [lucideIcon]="chevronRightIcon" class="icon round-icon" aria-hidden="true"></svg>
           </a>
         }
       </li>

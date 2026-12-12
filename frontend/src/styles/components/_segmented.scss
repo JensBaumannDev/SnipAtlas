@@ -4,9 +4,8 @@
   display: inline-flex;
   gap: $space-xs;
   padding: $space-xs;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: $radius-lg;
+  background: var(--surface-card);
+  border-radius: $radius-pill;
 }
 
 .segmented__option {
@@ -16,19 +15,18 @@
   gap: $space-sm;
   align-items: center;
   justify-content: center;
-  min-height: calc(#{$control-height} - 2 * #{$space-xs});
-  padding: 0 $control-padding-x;
+  min-height: rem(32);
+  padding: 0 $space-md;
   font-size: $font-size-base;
   font-weight: $font-weight-medium;
-  color: var(--muted);
+  color: var(--text);
   white-space: nowrap;
   cursor: pointer;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: $radius-md;
+  border: 0;
+  border-radius: $radius-pill;
   transition:
     background-color var(--duration-fast),
-    border-color var(--duration-fast),
     color var(--duration-fast);
 
   &:hover {
@@ -42,7 +40,9 @@
   &[aria-pressed='true'],
   &[aria-selected='true'],
   &:has(:checked) {
-    color: var(--accent);
-    background: var(--accent-soft);
+    font-weight: $font-weight-semibold;
+    color: var(--ink);
+    background: var(--card);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
   }
 }

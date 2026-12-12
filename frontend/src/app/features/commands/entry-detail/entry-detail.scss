@@ -4,12 +4,6 @@
   display: block;
 }
 
-// Header
-// Body
-.entry-detail__body {
-  @include page-body;
-}
-
 .entry-detail__description {
   max-width: 70ch;
   color: var(--muted);

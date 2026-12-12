@@ -3,13 +3,3 @@
 :host {
   display: block;
 }
-
-// Header
-.debug-way__summary {
-  color: var(--muted);
-}
-
-// Body
-.debug-way__body {
-  @include page-body($space-lg);
-}

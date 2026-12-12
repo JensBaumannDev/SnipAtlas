@@ -19,20 +19,8 @@
   }
 }
 
-@mixin desktop {
-  @media (min-width: $bp-mobile + 1) {
-    @content;
-  }
-}
-
 @mixin nav-compact {
   @media (max-width: $bp-nav) {
-    @content;
-  }
-}
-
-@mixin wide {
-  @media (min-width: $bp-wide) {
     @content;
   }
 }
@@ -50,78 +38,201 @@
   white-space: nowrap;
 }
 
-// Cards
-@mixin card-surface($radius: $radius-card) {
-  background: var(--surface);
-  border-radius: $radius;
-}
-
-@mixin home-card {
-  @include card-surface;
-
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: $space-xl;
-}
-
-@mixin section-heading {
-  font-size: rem(28);
-  line-height: $line-height-tight;
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
-}
-
-// Topic sections
-@mixin topic-section {
-  display: grid;
-  grid-template-columns: $topic-label-width minmax(0, 1fr);
-  gap: $space-md $space-xl;
-  align-items: start;
+// Surfaces
+@mixin wrap {
   width: 100%;
-  max-width: $topic-section-width;
-  padding-top: $space-xl;
-  margin: $space-xl auto 0;
-  scroll-margin-top: calc($topbar-height + $space-lg);
-  border-top: 1px solid var(--line);
+  max-width: $wrap-max-width;
+  padding-inline: $wrap-padding;
+  margin-inline: auto;
+
+  @include mobile {
+    padding-inline: $wrap-padding-mobile;
+  }
+}
+
+@mixin surface($background: var(--surface)) {
+  padding-block: $surface-padding-top $surface-padding-bottom;
+  margin-top: $surface-gap;
+  overflow: clip;
+  background: $background;
+
+  @include mobile {
+    padding-block: $surface-padding-top-mobile $surface-padding-bottom-mobile;
+  }
+}
+
+@mixin surface-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $surface-gap;
+  padding: $surface-gap $surface-gap 0;
 
   @include mobile {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@mixin topic-list {
-  display: flex;
-  flex-direction: column;
-  gap: $space-sm;
-  width: 100%;
-  min-width: 0;
-  max-width: $topic-list-width;
+@mixin surface-heading {
+  font-size: $font-size-section;
+  text-align: center;
+  letter-spacing: $letter-spacing-section;
+
+  @include mobile {
+    font-size: $font-size-section-mobile;
+  }
 }
 
-@mixin navigation-pill {
-  display: inline-flex;
+@mixin area-icon($color) {
+  display: flex;
+  flex: none;
   align-items: center;
-  min-height: rem(40);
-  padding: 0 $space-md;
-  font-weight: $font-weight-semibold;
+  justify-content: center;
+  width: $head-icon-size;
+  height: $head-icon-size;
+  color: var(--on-accent);
+  background: $color;
+  border-radius: $radius-icon;
+}
+
+// Cards
+@mixin card {
+  min-width: 0;
   color: var(--ink);
+  background: var(--card);
+  border-radius: $radius-surface-card;
+}
+
+@mixin card-link {
+  @include card;
+
   text-decoration: none;
-  background: var(--surface);
-  border-radius: $radius-pill;
+  transition:
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
 
   &:hover {
-    color: var(--on-accent);
-    background: var(--accent);
+    box-shadow: var(--card-shadow);
+    transform: translateY($card-lift);
+  }
+}
+
+@mixin more-link {
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: rem(4);
+  transition: color var(--duration-fast);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Page head
+@mixin page-head {
+  --muted: var(--muted-strong);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $head-padding-top $wrap-padding $head-padding-bottom;
+  color: var(--text);
+  text-align: center;
+  background: var(--head-gradient);
+
+  @include mobile {
+    padding: $head-padding-top-mobile $wrap-padding-mobile $head-padding-bottom-mobile;
+  }
+}
+
+@mixin page-title {
+  max-width: $hero-title-width;
+  font-size: $font-size-title;
+  line-height: $line-height-title;
+  letter-spacing: $letter-spacing-title;
+  overflow-wrap: anywhere;
+
+  @include mobile {
+    font-size: $font-size-title-mobile;
+  }
+
+  @include small {
+    font-size: $font-size-title-small;
+  }
+
+  @include tiny {
+    font-size: $font-size-title-tiny;
+  }
+}
+
+@mixin page-lead {
+  max-width: $head-lead-width;
+  font-size: $font-size-lead;
+  line-height: $line-height-lead;
+  color: var(--text);
+
+  @include mobile {
+    font-size: $font-size-lead-mobile;
+  }
+}
+
+// Pills
+@mixin pill($height: $pill-height) {
+  display: inline-flex;
+  gap: $space-sm;
+  align-items: center;
+  justify-content: center;
+  min-height: $height;
+  padding: 0 $pill-padding-x;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  text-box: trim-both cap alphabetic;
+  border: 1px solid transparent;
+  border-radius: $radius-pill;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+@mixin chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: $chip-height;
+  padding: 0 $pill-padding-x;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: var(--text);
+  white-space: nowrap;
+  text-decoration: none;
+  background: var(--tint-white);
+  border: 1px solid transparent;
+  border-radius: $radius-pill;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    color var(--duration-fast);
+
+  &:hover {
+    color: var(--accent);
+    background: var(--card);
   }
 
   &--active,
-  &--active:hover {
-    color: var(--bg);
-    background: var(--ink);
+  &--active:hover,
+  &[aria-current='page'] {
+    font-weight: $font-weight-semibold;
+    color: var(--on-accent);
+    background: var(--accent);
+    border-color: var(--accent);
   }
 }
 
+// Topic sections
 // Links
 @mixin text-link {
   padding: rem(4) $space-sm;
@@ -153,6 +264,5 @@
   gap: $gap;
   width: 100%;
   max-width: rem(960);
-  padding-top: $space-lg;
   margin-inline: auto;
 }

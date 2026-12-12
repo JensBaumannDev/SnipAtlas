@@ -1,46 +1,147 @@
-<header class="home__hero stage" data-theme="dark">
-  <h1>{{ 'home.title' | translate }}</h1>
-  <p class="home__lead">{{ 'home.lead' | translate }}</p>
+<header class="page-head home__head">
+  <h1 class="home__brand">
+    <span class="logo home__mark" aria-hidden="true"></span>
+    <span>Snip<span class="home__accent">Atlas</span></span>
+  </h1>
+  <p class="page-head__lead">{{ 'home.lead' | translate }}</p>
   <app-search-box
-    class="home__search"
+    class="page-head__search"
     inputId="home-search"
     variant="hero"
     placeholder="search.heroPlaceholder"
     [shortcut]="true"
   />
-</header>
-
-<section class="home__project" aria-labelledby="home-project">
-  <p class="home__eyebrow">{{ 'myProject.title' | translate }}</p>
-  <h2 class="home__heading" id="home-project">{{ 'myProject.home.title' | translate }}</h2>
-  <p class="home__text">{{ 'myProject.home.text' | translate }}</p>
-  <ul class="home__points" role="list">
-    @for (point of projectPoints; track point) {
-      <li class="home__point">
-        <svg [lucideIcon]="checkIcon" class="icon home__point-icon"></svg>
-        {{ point | translate }}
+  <ul class="chips home__chips" role="list" [attr.aria-label]="'home.chipsLabel' | translate">
+    @for (chip of chips; track chip) {
+      <li>
+        <button class="chip" type="button" (click)="search(chip)">{{ chip }}</button>
       </li>
     }
   </ul>
-  <div class="home__project-actions">
-    <a class="btn home__project-button" routerLink="/mein-projekt">
-      {{ (myProject.project() ? 'myProject.home.continue' : 'myProject.home.start') | translate }}
-    </a>
-    @if (myProject.project()) {
-      <app-project-delete />
-    }
+</header>
+
+<section class="surface" aria-labelledby="home-areas">
+  <div class="surface__inner">
+    <h2 class="surface__heading" id="home-areas">{{ 'home.areas.title' | translate }}</h2>
+    <p class="surface__lead">{{ 'home.areas.lead' | translate }}</p>
+    <app-area-links class="surface__body" />
+    <app-guide-link class="home__guide" />
   </div>
 </section>
 
-<app-area-links class="area-links--compact" />
-
-@if (news().length) {
-  <section class="home__news" aria-labelledby="home-news">
-    <div class="home__news-head">
-      <h2 class="home__news-title" id="home-news">{{ 'home.news.title' | translate }}</h2>
-      <a class="home__news-all" routerLink="/neu">{{ 'home.news.all' | translate }}</a>
+<section class="surface surface--lilac" aria-labelledby="home-project">
+  <div class="surface__inner">
+    <h2 class="surface__heading" id="home-project">{{ 'myProject.title' | translate }}</h2>
+    <p class="surface__lead">{{ 'myProject.home.text' | translate }}</p>
+    <div class="cta__actions">
+      <a class="btn btn--primary" routerLink="/mein-projekt">
+        {{ (myProject.project() ? 'myProject.home.continue' : 'myProject.home.start') | translate }}
+      </a>
+      @if (myProject.project()) {
+        <app-project-delete />
+      }
     </div>
-    <app-news-list [items]="news()" />
+
+    <ul class="card-grid surface__body" role="list">
+      @for (kind of projectKinds; track kind.key) {
+        <li>
+          <a class="card card--link card-teaser" routerLink="/mein-projekt">
+            <span
+              class="home__card-icon"
+              [style.--card-color]="'var(--area-' + kind.area + ')'"
+              aria-hidden="true"
+            >
+              <svg [lucideIcon]="kind.icon" class="icon"></svg>
+            </span>
+            <span class="card-teaser__title">{{
+              'myProject.setup.kinds.' + kind.key + '.title' | translate
+            }}</span>
+            <span class="card-teaser__text">{{
+              'myProject.setup.kinds.' + kind.key + '.text' | translate
+            }}</span>
+            <span class="card-teaser__more">{{ 'item.more' | translate }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<div class="surface-pair">
+  <section class="tile home__tile" aria-labelledby="home-commands">
+    <h2 class="home__tile-title" id="home-commands">{{ 'nav.commands' | translate }}</h2>
+    <p class="home__tile-text">{{ 'home.commandsTile.text' | translate }}</p>
+    <div class="cta__actions">
+      <a class="btn btn--primary" routerLink="/befehle">{{ 'home.more' | translate }}</a>
+      <a class="btn btn--secondary" routerLink="/befehle/git">
+        {{ 'home.commandsTile.start' | translate }}
+      </a>
+    </div>
+    <ul class="home__logos" role="list">
+      @for (topic of logoTopics(); track topic.slug) {
+        <li>
+          <a class="home__logo-item" [routerLink]="[commandsPath, topic.slug]">
+            <span class="home__logo-tile">
+              <app-topic-logo class="home__logo" [topic]="topic" />
+            </span>
+            <span class="home__logo-name">{{ topic.name }}</span>
+          </a>
+        </li>
+      }
+    </ul>
   </section>
-}
-<app-guide-link />
+
+  <section class="tile tile--blue home__tile home__words" aria-labelledby="home-glossary">
+    <div class="home__cloud" aria-hidden="true">
+      @for (word of words; track word.text; let i = $index) {
+        <span
+          class="home__word"
+          [style.left.%]="word.x"
+          [style.top.%]="word.y"
+          [style.font-size.px]="word.size"
+          [style.--word-opacity]="word.opacity * 1.8"
+          [style.animation-duration.s]="12 + (i % 4) * 3"
+          [style.animation-delay.s]="i * -3.4"
+          >{{ word.text }}</span
+        >
+      }
+    </div>
+    <h2 class="home__tile-title" id="home-glossary">{{ 'nav.glossary' | translate }}</h2>
+    <p class="home__tile-text">{{ 'home.glossaryTile.text' | translate }}</p>
+    <div class="cta__actions">
+      <a class="btn btn--primary" routerLink="/begriffe">{{ 'home.more' | translate }}</a>
+    </div>
+  </section>
+</div>
+
+<section class="surface" aria-labelledby="home-help">
+  <div class="surface__inner">
+    <h2 class="surface__heading" id="home-help">{{ 'home.help.title' | translate }}</h2>
+    <ul class="card-grid surface__body" role="list">
+      @for (card of helpCards; track card.key) {
+        <li>
+          <a class="card card--link card-teaser" [routerLink]="card.path">
+            <span
+              class="home__card-icon"
+              [style.--card-color]="'var(--area-' + card.area + ')'"
+              aria-hidden="true"
+            >
+              <svg [lucideIcon]="card.icon" class="icon"></svg>
+            </span>
+            <span class="card-teaser__title">{{
+              'home.help.' + card.key + '.title' | translate
+            }}</span>
+            <span class="card-teaser__text">
+              @if (card.key === 'news' && latestNews(); as news) {
+                {{ news.title }}
+              } @else {
+                {{ 'home.help.' + card.key + '.text' | translate }}
+              }
+            </span>
+            <span class="card-teaser__more">{{ 'item.more' | translate }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

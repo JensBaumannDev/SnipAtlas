@@ -1,60 +1,63 @@
 @use 'abstracts' as *;
 
-$toolbar-height: calc($space-md * 3 + $space-xs * 2 + $control-height + rem(40));
-$topbar-offset: var(--topbar-actual-height, calc($topbar-height + 1px));
-$jump-offset: calc($topbar-offset + $toolbar-height + $space-lg);
-$letters-height: calc(rem(40) + $space-xs * 4);
-$jump-offset-mobile: calc($topbar-offset + $letters-height + $space-lg);
+$jump-offset: calc(#{$sticky-top} + #{rem(84)});
 
 :host {
   display: block;
-  width: 100%;
-  max-width: $content-max-width;
-  margin-inline: auto;
-}
-
-// Content
-.glossary__content {
-  display: flex;
-  flex-direction: column;
-  gap: $space-xl;
-}
-
-// Toolbar
-.glossary__toolbar {
-  position: sticky;
-  top: $topbar-offset;
-  z-index: $z-sticky;
-  display: flex;
-  flex-direction: column;
-  gap: $space-md;
-  padding-block: $space-md;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
 }
 
 // Search
+.glossary__dock {
+  --search-height: #{$search-pill-height};
+
+  width: 100%;
+  min-height: var(--search-height);
+  margin-top: $space-md;
+}
+
+.glossary__bar--stuck {
+  position: fixed;
+  top: $sticky-top;
+  right: 0;
+  left: 0;
+  z-index: $z-sticky;
+  padding: $space-sm $wrap-padding;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line-soft);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
 .glossary__search {
   position: relative;
-  width: 100%;
-  max-width: rem(560);
+  max-width: $search-pill-width;
   margin-inline: auto;
+  text-align: left;
+
+  .glossary__bar--stuck & {
+    max-width: rem(480);
+  }
 }
 
 .glossary__search-icon {
   position: absolute;
   top: 50%;
-  left: $control-padding-x;
-  width: rem(20);
-  height: rem(20);
+  left: $space-lg;
+  width: rem(22);
+  height: rem(22);
   color: var(--muted);
   pointer-events: none;
   transform: translateY(-50%);
 }
 
 .glossary__search-input {
-  padding-right: calc($control-padding-x + $control-height);
-  padding-left: calc($control-padding-x * 2 + rem(20));
+  min-height: $search-pill-height;
+  padding-right: calc($space-md + rem(32));
+  padding-left: rem(60);
+  font-size: $font-size-lg;
+  background: var(--card);
+  border-color: transparent;
+  border-radius: $radius-pill;
+  box-shadow: var(--search-shadow);
 
   &::-webkit-search-cancel-button {
     display: none;
@@ -64,59 +67,64 @@ $jump-offset-mobile: calc($topbar-offset + $letters-height + $space-lg);
 .glossary__clear {
   position: absolute;
   top: 50%;
-  right: $control-padding-x;
-  width: rem(24);
-  min-height: rem(24);
-  padding: 0;
+  right: $space-md;
+  width: rem(32);
+  min-height: rem(32);
   color: var(--muted);
-  background: var(--bg);
-  border-color: transparent;
-  border-radius: 50%;
   transform: translateY(-50%);
 
-  &:hover {
-    color: var(--on-accent);
-  }
-
   .icon {
-    width: rem(14);
-    height: rem(14);
+    width: rem(16);
+    height: rem(16);
   }
 }
 
-.glossary__count,
-.glossary__empty {
-  color: var(--muted);
-}
+// Search docked
+.glossary__bar--stuck {
+  .glossary__search-input {
+    min-height: $control-height;
+    padding-left: rem(46);
+    font-size: $font-size-base;
+    background: var(--surface-card);
+    box-shadow: none;
+  }
 
-.glossary__count {
-  margin-top: -$space-md;
-  text-align: center;
+  .glossary__search-icon {
+    left: $space-md;
+    width: rem(18);
+    height: rem(18);
+  }
 }
 
 // Letters
-.glossary__letter-list {
-  display: flex;
-  gap: $space-xs;
-  justify-content: safe center;
-  padding: $space-xs;
-  overflow-x: auto;
-  scrollbar-width: none;
+.glossary__letters {
+  max-width: rem(760);
+  margin-top: $space-sm;
 }
 
-.glossary__letter-list > li {
-  flex: none;
+.glossary__letter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(6);
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .glossary__jump {
   display: grid;
   place-items: center;
-  min-width: rem(40);
-  height: rem(40);
+  width: rem(38);
+  height: rem(38);
   font-weight: $font-weight-semibold;
-  color: var(--ink);
+  color: var(--text);
   text-decoration: none;
+  background: var(--tint-white);
   border-radius: 50%;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
 
   &:hover {
     color: var(--on-accent);
@@ -126,6 +134,7 @@ $jump-offset-mobile: calc($topbar-offset + $letters-height + $space-lg);
   &--empty {
     font-weight: $font-weight-book;
     color: var(--muted);
+    background: none;
 
     &:hover {
       color: var(--muted);
@@ -134,113 +143,156 @@ $jump-offset-mobile: calc($topbar-offset + $letters-height + $space-lg);
   }
 }
 
-// Group
-.glossary__group {
-  display: grid;
-  grid-template-columns: rem(120) minmax(0, 1fr);
-  gap: $space-lg $space-xl;
-  padding-top: $space-xl;
-  scroll-margin-top: $jump-offset;
-  border-top: 1px solid var(--line);
-}
+// Content
+.glossary__count,
+.glossary__empty {
+  color: var(--muted);
+  text-align: center;
 
-.glossary__letter {
-  font-size: rem(44);
-  line-height: $line-height-none;
-  letter-spacing: -0.04em;
-}
-
-.glossary__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-xl $space-xxl;
-}
-
-// Term
-.glossary__term {
-  display: flex;
-  flex-direction: column;
-  gap: $space-xs;
-  align-items: flex-start;
-  min-width: 0;
-  scroll-margin-top: $jump-offset;
-
-  &:target .glossary__name {
-    color: var(--accent);
+  &:empty {
+    display: none;
   }
 }
 
-.glossary__name {
-  font-size: $font-size-xl;
-  font-weight: $font-weight-bold;
-  line-height: $line-height-tight;
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
+.glossary__count {
+  margin-bottom: $space-xl;
 }
 
+// Group
+.glossary__group {
+  @include card;
+
+  padding: $space-xl;
+  scroll-margin-top: $jump-offset;
+
+  & + & {
+    margin-top: $space-md;
+  }
+}
+
+.glossary__letter {
+  padding: 0 $space-sm $space-md;
+  font-size: $font-size-section;
+  line-height: $line-height-none;
+  color: var(--accent);
+}
+
+.glossary__names {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: $space-sm;
+}
+
+.glossary__name {
+  padding: $space-sm rem(12);
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  scroll-margin-top: $jump-offset;
+  background: none;
+  border: 0;
+  border-radius: rem(10);
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+
+  &:hover {
+    color: var(--ink);
+    background: var(--hover);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[aria-expanded='true'] {
+    font-weight: $font-weight-semibold;
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+  }
+}
+
+.glossary__answer {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  gap: $space-xs;
+  padding: $space-md rem(20);
+  background: var(--accent-soft);
+  border-radius: rem(14);
+}
+
+// Term
 .glossary__aliases {
-  color: var(--muted);
+  font-size: $font-size-base;
+  color: var(--muted-strong);
   overflow-wrap: anywhere;
 }
 
 .glossary__definition {
-  max-width: 70ch;
-  margin-top: $space-xs;
   color: var(--text);
   overflow-wrap: anywhere;
 }
 
-.glossary__report {
-  transition: opacity var(--duration-fast);
+// Results
+.glossary__results {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  margin: 0;
+  list-style: none;
+}
 
-  @media (hover: hover) {
-    opacity: 0;
-
-    .glossary__term:hover &,
-    .glossary__term:focus-within & {
-      opacity: 1;
-    }
-  }
+.glossary__result-name {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: var(--accent-strong);
+  overflow-wrap: anywhere;
 }
 
 /* #region RESPONSIVE */
-@include wide {
-  .glossary__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @include mobile {
-  .glossary__toolbar {
-    display: contents;
-  }
-
-  .glossary__letters {
-    position: sticky;
-    top: $topbar-offset;
-    z-index: $z-sticky;
-    padding-block: $space-xs;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
+  .glossary__bar--stuck {
+    padding-inline: $wrap-padding-mobile;
   }
 
   .glossary__group {
-    grid-template-columns: minmax(0, 1fr);
-    scroll-margin-top: $jump-offset-mobile;
+    padding: $space-lg;
   }
 
-  .glossary__term {
-    scroll-margin-top: $jump-offset-mobile;
-  }
-
-  .glossary__list {
-    grid-template-columns: minmax(0, 1fr);
+  .glossary__names {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@include tiny {
+@include small {
+  .glossary__dock {
+    --search-height: #{$search-pill-height-small};
+  }
+
+  .glossary__group {
+    padding: $space-lg $space-sm + $space-xs;
+  }
+
+  .glossary__names {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .glossary__search-input {
+    min-height: $search-pill-height-small;
+    padding-left: rem(48);
+    font-size: $font-size-base;
+  }
+
+  .glossary__search-icon {
+    left: $space-md;
+  }
+
   .glossary__jump {
-    min-width: rem(36);
+    width: rem(36);
     height: rem(36);
   }
 }

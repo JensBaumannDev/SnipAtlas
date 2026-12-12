@@ -7,81 +7,69 @@
 // List
 .area-links__list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: $space-lg;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: $space-md;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .area-links__item {
   display: flex;
   flex-direction: column;
-  gap: $space-xs;
+  gap: $space-sm;
+  align-items: center;
   height: 100%;
-  padding: $space-lg;
-  color: var(--ink);
-  text-decoration: none;
-  background: var(--hover);
-  border: 1px solid var(--line);
-  border-radius: $radius-xl;
-  transition:
-    background-color var(--duration-fast),
-    border-color var(--duration-fast);
-
-  &:hover {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-  }
+  padding: $space-xl $space-md rem(28);
+  text-align: center;
 }
 
 .area-links__icon {
+  width: rem(64);
+  height: rem(64);
   margin-bottom: $space-sm;
-  color: var(--accent);
+
+  .icon {
+    width: rem(28);
+    height: rem(28);
+  }
 }
 
 .area-links__label {
-  font-size: $font-size-lg;
+  font-size: $font-size-card;
   font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+  transition: color var(--duration-fast);
+
+  .area-links__item:hover & {
+    color: var(--accent);
+  }
 }
 
 .area-links__text {
-  color: var(--muted);
-}
-
-// Home
-:host(.area-links--compact) {
-  .area-links__item {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0 $space-sm;
-    align-content: start;
-    padding: $space-md 0;
-    background: transparent;
-    border: 0;
-    border-top: 1px solid var(--line);
-    border-radius: 0;
-
-    &:hover .area-links__label {
-      color: var(--accent);
-    }
-  }
-
-  .area-links__icon {
-    grid-row: span 2;
-    margin: 0;
-  }
+  font-size: $font-size-base;
+  color: var(--text);
 }
 
 /* #region RESPONSIVE */
-@include mobile {
+@include nav-compact {
   .area-links__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: $space-md;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @include small {
   .area-links__list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: $space-sm;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-sm + $space-xs;
+  }
+
+  .area-links__item {
+    padding: $space-lg $space-sm;
+  }
+
+  .area-links__label {
+    font-size: $font-size-lg;
   }
 }
 

@@ -7,6 +7,8 @@
     <svg [lucideIcon]="arrowRightIcon" class="icon icon--inline" aria-hidden="true"></svg>
   </a>
   <span class="guide-link__progress">
-    {{ 'home.guide.progress' | translate: { done: state.done, total: state.blueprint.steps.length } }}
+    {{
+      'home.guide.progress' | translate: { done: state.done, total: state.blueprint.steps.length }
+    }}
   </span>
 }

@@ -1,94 +1,115 @@
 @if (!embedded()) {
-  <header class="stage" data-theme="dark">
+  <header class="page-head">
+    <span class="page-head__icon page-head__icon--neutral" aria-hidden="true">
+      <svg [lucideIcon]="settingsIcon" class="icon"></svg>
+    </span>
     <h1>{{ 'settings.title' | translate }}</h1>
-    <p class="settings__lead">{{ 'settings.lead' | translate }}</p>
+    <p class="page-head__lead">{{ 'settings.lead' | translate }}</p>
   </header>
 }
 
-@if (session.user()) {
-  <section class="settings__section" aria-labelledby="settings-accent">
-    <div class="settings__text">
-      <h2 class="settings__heading" id="settings-accent">{{ 'settings.accent' | translate }}</h2>
-      <p class="settings__hint" id="settings-accent-hint">
-        {{ 'settings.accentHint' | translate }}
-      </p>
+<div [class.surface]="!embedded()">
+  <div class="settings" [class.settings--page]="!embedded()">
+    @if (session.user()) {
+      <section class="card settings__row" aria-labelledby="settings-accent">
+        <div class="settings__text">
+          <h2 class="settings__heading" id="settings-accent">
+            {{ 'settings.accent' | translate }}
+          </h2>
+          <p class="settings__hint" id="settings-accent-hint">
+            {{ 'settings.accentHint' | translate }}
+          </p>
+        </div>
+        <div
+          class="settings__themes settings__themes--accents"
+          role="radiogroup"
+          aria-labelledby="settings-accent"
+          aria-describedby="settings-accent-hint"
+        >
+          @for (option of accentOptions; track option.value) {
+            <label class="settings__theme">
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="accent"
+                [value]="option.value"
+                [checked]="preferences.accent() === option.value"
+                (change)="preferences.setAccent(option.value)"
+              />
+              <span class="settings__preview" aria-hidden="true">
+                <span class="settings__preview-half" [attr.data-accent]="option.value">
+                  <span class="settings__preview-line"></span>
+                  <span class="settings__preview-line settings__preview-line--accent"></span>
+                  <span class="settings__preview-line settings__preview-line--muted"></span>
+                </span>
+              </span>
+              <span class="settings__theme-name">{{ option.label | translate }}</span>
+            </label>
+          }
+        </div>
+      </section>
+    }
+
+    <div class="card settings__row">
+      <div class="settings__text">
+        <h2 class="settings__heading" id="settings-os">{{ 'settings.os' | translate }}</h2>
+        <p class="settings__hint">{{ 'settings.osHint' | translate }}</p>
+      </div>
+      <div class="segmented" role="radiogroup" aria-labelledby="settings-os">
+        @for (option of osOptions; track option.value) {
+          <label class="segmented__option">
+            <input
+              class="visually-hidden"
+              type="radio"
+              name="os"
+              [value]="option.value"
+              [checked]="preferences.os() === option.value"
+              (change)="preferences.setOs(option.value)"
+            />
+            <span>{{ option.label | translate }}</span>
+          </label>
+        }
+      </div>
     </div>
-    <div
-      class="settings__themes settings__themes--accents"
-      role="radiogroup"
-      aria-labelledby="settings-accent"
-      aria-describedby="settings-accent-hint"
-    >
-      @for (option of accentOptions; track option.value) {
-        <label class="settings__theme">
-          <input
-            class="visually-hidden"
-            type="radio"
-            name="accent"
-            [value]="option.value"
-            [checked]="preferences.accent() === option.value"
-            (change)="preferences.setAccent(option.value)"
-          />
-          <span class="settings__preview" aria-hidden="true">
-            <span class="settings__preview-half" [attr.data-accent]="option.value">
-              <span class="settings__preview-line"></span>
-              <span class="settings__preview-line settings__preview-line--accent"></span>
-              <span class="settings__preview-line settings__preview-line--muted"></span>
-            </span>
-          </span>
-          <span class="settings__theme-name">{{ option.label | translate }}</span>
-        </label>
-      }
+
+    <div class="card settings__row">
+      <div class="settings__text">
+        <h2 class="settings__heading" id="settings-language">
+          {{ 'settings.language' | translate }}
+        </h2>
+        <p class="settings__hint">{{ 'settings.languageHint' | translate }}</p>
+      </div>
+      <div class="segmented" role="radiogroup" aria-labelledby="settings-language">
+        @for (option of languageOptions; track option.value) {
+          <label class="segmented__option">
+            <input
+              class="visually-hidden"
+              type="radio"
+              name="language"
+              [value]="option.value"
+              [checked]="preferences.languageMode() === option.value"
+              (change)="preferences.setLanguage(option.value)"
+            />
+            <span [attr.lang]="option.value === 'auto' ? null : option.value">{{
+              option.label | translate
+            }}</span>
+          </label>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (!embedded() && !session.user()) {
+  <section class="surface surface--lilac" aria-labelledby="settings-account">
+    <div class="surface__inner cta">
+      <h2 class="cta__title" id="settings-account">{{ 'settings.account.title' | translate }}</h2>
+      <p class="cta__text">{{ 'settings.account.text' | translate }}</p>
+      <div class="cta__actions">
+        <button class="btn btn--primary" type="button" (click)="openLogin()">
+          {{ 'auth.login' | translate }}
+        </button>
+      </div>
     </div>
   </section>
 }
-
-<section class="settings__section">
-  <div class="settings__row">
-    <div class="settings__text">
-      <h2 class="settings__heading" id="settings-os">{{ 'settings.os' | translate }}</h2>
-      <p class="settings__hint">{{ 'settings.osHint' | translate }}</p>
-    </div>
-    <div class="segmented" role="radiogroup" aria-labelledby="settings-os">
-      @for (option of osOptions; track option.value) {
-        <label class="segmented__option">
-          <input
-            class="visually-hidden"
-            type="radio"
-            name="os"
-            [value]="option.value"
-            [checked]="preferences.os() === option.value"
-            (change)="preferences.setOs(option.value)"
-          />
-          <span>{{ option.label | translate }}</span>
-        </label>
-      }
-    </div>
-  </div>
-
-  <div class="settings__row">
-    <div class="settings__text">
-      <h2 class="settings__heading" id="settings-language">
-        {{ 'settings.language' | translate }}
-      </h2>
-      <p class="settings__hint">{{ 'settings.languageHint' | translate }}</p>
-    </div>
-    <div class="segmented" role="radiogroup" aria-labelledby="settings-language">
-      @for (option of languageOptions; track option.value) {
-        <label class="segmented__option">
-          <input
-            class="visually-hidden"
-            type="radio"
-            name="language"
-            [value]="option.value"
-            [checked]="preferences.languageMode() === option.value"
-            (change)="preferences.setLanguage(option.value)"
-          />
-          <span [attr.lang]="option.value === 'auto' ? null : option.value">{{
-            option.label | translate
-          }}</span>
-        </label>
-      }
-    </div>
-  </div>
-</section>

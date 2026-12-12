@@ -1,94 +1,35 @@
 @use 'abstracts' as *;
 
 :host {
-  display: flex;
-  flex-direction: column;
-  gap: $space-lg;
+  display: block;
 }
 
 // Header
-
 .profile__avatar {
   display: flex;
-  flex: none;
   align-items: center;
   justify-content: center;
-  width: rem(56);
-  height: rem(56);
-  font-size: $font-size-xxl;
-  font-weight: $font-weight-semibold;
-  background: var(--surface);
-  border: 2px solid var(--accent);
+  width: $head-icon-size;
+  height: $head-icon-size;
+  color: var(--on-accent);
+  background: var(--accent);
   border-radius: 50%;
 }
 
 .profile__avatar-icon {
-  width: rem(28);
-  height: rem(28);
-}
-
-.profile__heading {
-  display: flex;
-  flex-direction: column;
-  gap: $space-xs;
-  min-width: 0;
+  width: rem(32);
+  height: rem(32);
 }
 
 .profile__meta {
-  color: var(--muted);
   overflow-wrap: anywhere;
-}
-
-// Tabs
-.profile__tabs {
-  display: flex;
-  gap: $space-lg;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border-bottom: 1px solid var(--line);
-}
-
-.profile__tab {
-  flex: none;
-  padding: $space-sm 0;
-  font-weight: $font-weight-medium;
-  color: var(--muted);
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-  transition: color var(--duration-fast);
-
-  &:hover {
-    color: var(--ink);
-  }
-
-  &--active {
-    color: var(--ink);
-    border-bottom-color: var(--accent);
-  }
 }
 
 /* #region RESPONSIVE */
 @include small {
-  .profile__tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: $space-xs;
-    padding: $space-xs;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: $radius-lg;
-  }
-
-  .profile__tab {
-    padding: $space-sm;
-    text-align: center;
-    border-bottom: 0;
-    border-radius: $radius-md;
-
-    &--active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
+  .profile__avatar {
+    width: rem(56);
+    height: rem(56);
   }
 }
 

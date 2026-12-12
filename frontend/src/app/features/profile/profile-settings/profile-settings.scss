@@ -3,18 +3,16 @@
 :host {
   display: flex;
   flex-direction: column;
-  gap: $space-md;
-  padding-top: $space-sm;
+  gap: $space-sm + $space-xs;
 }
 
 // Notification
 .profile-settings__row {
   display: flex;
-  gap: $space-lg;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: $space-md;
-  border-top: 1px solid var(--line);
+  flex-direction: column;
+  gap: $space-md;
+  align-items: flex-start;
+  padding: $space-lg rem(28);
 }
 
 .profile-settings__text {
@@ -25,7 +23,7 @@
 }
 
 .profile-settings__heading {
-  font-size: $font-size-lg;
+  font-size: rem(19);
 }
 
 .profile-settings__hint {
@@ -49,9 +47,7 @@
 /* #region RESPONSIVE */
 @include small {
   .profile-settings__row {
-    flex-direction: column;
-    gap: $space-md;
-    align-items: stretch;
+    padding: rem(20);
   }
 }
 

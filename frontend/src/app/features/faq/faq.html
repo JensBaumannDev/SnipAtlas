@@ -1,35 +1,57 @@
-<header class="stage" data-theme="dark">
+<header class="page-head">
+  <span class="page-head__icon page-head__icon--help" aria-hidden="true">
+    <svg [lucideIcon]="questionIcon" class="icon"></svg>
+  </span>
   <h1>{{ 'pages.faq' | translate }}</h1>
-  <p class="faq__lead">{{ 'faq.lead' | translate }}</p>
-</header>
-
-@for (group of groups; track group.id) {
-  <section class="faq__group" [attr.aria-labelledby]="'faq-' + group.id">
-    <h2 class="faq__heading" [id]="'faq-' + group.id">
-      {{ 'faq.' + group.id + '.title' | translate }}
-    </h2>
-    <ul class="faq__list" role="list">
-      @for (question of group.questions; track question) {
+  <p class="page-head__lead">{{ 'faq.lead' | translate }}</p>
+  <nav class="faq__nav" [attr.aria-label]="'faq.groupsLabel' | translate">
+    <ul class="chips" role="list">
+      @for (group of groups; track group.id) {
         <li>
-          <details class="faq__card" name="faq">
-            <summary class="faq__question">
-              <span class="faq__question-text">
-                {{ 'faq.' + group.id + '.' + question + '.question' | translate }}
-              </span>
-              <svg [lucideIcon]="chevronDownIcon" class="icon faq__chevron"></svg>
-            </summary>
-            <p class="faq__answer">
-              {{ 'faq.' + group.id + '.' + question + '.answer' | translate }}
-            </p>
-          </details>
+          <a class="chip" [routerLink]="[]" [fragment]="'faq-' + group.id">
+            {{ 'faq.' + group.id + '.title' | translate }}
+          </a>
         </li>
       }
     </ul>
-  </section>
-}
+  </nav>
+</header>
 
-<p class="faq__more">
-  {{ 'faq.moreBefore' | translate }}
-  <a routerLink="/anfrage">{{ 'faq.moreLink' | translate }}</a
-  >{{ 'faq.moreAfter' | translate }}
-</p>
+<div class="surface">
+  <div class="surface__inner surface__inner--narrow">
+    @for (group of groups; track group.id) {
+      <section class="topic-page__section" [attr.aria-labelledby]="'faq-' + group.id">
+        <h2 class="topic-page__section-title faq__heading" [id]="'faq-' + group.id">
+          {{ 'faq.' + group.id + '.title' | translate }}
+        </h2>
+        <ul class="faq__list" role="list">
+          @for (question of group.questions; track question) {
+            <li>
+              <details class="faq__item" name="faq">
+                <summary class="faq__question">
+                  <span class="faq__question-text">
+                    {{ 'faq.' + group.id + '.' + question + '.question' | translate }}
+                  </span>
+                  <svg [lucideIcon]="chevronDownIcon" class="icon round-icon"></svg>
+                </summary>
+                <p class="faq__answer">
+                  {{ 'faq.' + group.id + '.' + question + '.answer' | translate }}
+                </p>
+              </details>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</div>
+
+<section class="surface surface--lilac" aria-labelledby="faq-more">
+  <div class="surface__inner cta">
+    <h2 class="cta__title" id="faq-more">{{ 'faq.more.title' | translate }}</h2>
+    <p class="cta__text">{{ 'faq.more.text' | translate }}</p>
+    <div class="cta__actions">
+      <a class="btn btn--primary" routerLink="/anfrage">{{ 'faq.more.action' | translate }}</a>
+    </div>
+  </div>
+</section>

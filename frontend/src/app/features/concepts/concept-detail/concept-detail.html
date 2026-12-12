@@ -11,13 +11,17 @@
       <p class="concept-detail__summary">{{ concept.summary }}</p>
     </app-topic-header>
 
-    <div class="concept-detail__body">
-      <app-term-text class="concept-detail__explanation" [text]="concept.explanation" />
-      <app-code-block [code]="concept.code" [language]="concept.language" />
-      @if (concept.note; as note) {
-        <app-note [label]="'concepts.note' | translate" [text]="note" />
-      }
-      <app-report-link [subject]="('report.concept' | translate) + ': ' + concept.title" />
+    <div class="surface">
+      <div class="surface__inner surface__inner--narrow">
+        <article class="article concept-detail__body">
+          <app-term-text class="concept-detail__explanation" [text]="concept.explanation" />
+          <app-code-block [code]="concept.code" [language]="concept.language" />
+          @if (concept.note; as note) {
+            <app-note [label]="'concepts.note' | translate" [text]="note" />
+          }
+          <app-report-link [subject]="('report.concept' | translate) + ': ' + concept.title" />
+        </article>
+      </div>
     </div>
 
     @if (related().length) {

@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject, linkedSignal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -7,8 +7,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { GlossaryApi } from '../../core/api/glossary-api';
 import { GlossaryTerm } from '../../core/models/glossary-term';
 import { bookAIcon, searchIcon, xIcon } from '../../core/ui/icons';
-import { AreaIntro } from '../../shared/area-intro/area-intro';
-import { ReportLink } from '../../shared/report-link/report-link';
+import { StuckState } from '../../shared/stuck-state/stuck-state';
 
 interface LetterGroup {
   letter: string;
@@ -45,20 +44,17 @@ function sortByLetter(terms: GlossaryTerm[]): GlossaryTerm[] {
 }
 
 @Component({
-  imports: [
-    AreaIntro,
-    ReactiveFormsModule,
-    ReportLink,
-    RouterLink,
-    TranslatePipe,
-    LucideDynamicIcon,
-  ],
+  imports: [ReactiveFormsModule, RouterLink, StuckState, TranslatePipe, LucideDynamicIcon],
   selector: 'app-glossary',
   styleUrl: './glossary.scss',
   templateUrl: './glossary.html',
 })
 export class Glossary {
   private readonly route = inject(ActivatedRoute);
+  private readonly fragment = toSignal(this.route.fragment, {
+    initialValue: this.route.snapshot.fragment,
+  });
+  protected readonly open = linkedSignal<string | null>(() => this.fragment());
   private readonly routeQuery = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
   });
@@ -87,6 +83,8 @@ export class Glossary {
       return words.every((word) => haystack.includes(word));
     });
   });
+
+  protected readonly results = computed(() => sortByLetter(this.filtered()));
 
   protected readonly groups = computed<LetterGroup[]>(() => {
     const groups: LetterGroup[] = [];
@@ -119,6 +117,10 @@ export class Glossary {
 
   protected letterId(letter: string): string {
     return letter === OTHER ? 'letter-other' : `letter-${letter.toLowerCase()}`;
+  }
+
+  protected toggle(slug: string): void {
+    this.open.update((current) => (current === slug ? null : slug));
   }
 
   protected clearSearch(): void {

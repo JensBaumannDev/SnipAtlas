@@ -8,7 +8,8 @@
   max-width: calc(100vw - 2 * $space-md);
   overflow: clip;
   background: var(--bg);
-  border-radius: $radius-card;
+  border-radius: $radius-surface-card;
+  box-shadow: var(--card-shadow);
   animation: auth-dialog-in var(--duration) var(--ease);
 }
 
@@ -25,10 +26,7 @@
   justify-content: center;
   padding: $space-xl;
   color: var(--text);
-  background:
-    radial-gradient(ellipse 90% 45% at 50% 100%, var(--hero-glow), transparent 70%),
-    radial-gradient(ellipse 80% 30% at 50% 100%, rgb(255 255 255 / 6%), transparent 70%),
-    var(--bg);
+  background: var(--head-gradient);
 }
 
 .auth-dialog__brand {
@@ -45,10 +43,13 @@
 .auth-dialog__logo {
   width: $font-size-xl;
   height: $font-size-xl;
+  background: var(--brand-gradient);
 }
 
 .auth-dialog__accent {
-  color: var(--accent);
+  color: transparent;
+  background: var(--brand-gradient);
+  background-clip: text;
 }
 
 .auth-dialog__intro {

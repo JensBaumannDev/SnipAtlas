@@ -5,34 +5,36 @@
 }
 
 // Items
+.guides__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .guides__item {
-  @include card-surface;
+  scroll-margin-top: $anchor-offset;
 
-  display: flex;
-  flex-direction: column;
-  gap: $space-sm;
-  padding: $space-lg;
-  scroll-margin-top: calc($topbar-height + $space-lg);
-}
-
-.guides__title {
-  font-size: $font-size-xl;
-  font-weight: $font-weight-bold;
-  line-height: $line-height-tight;
-  overflow-wrap: anywhere;
-}
-
-.guides__link {
-  color: var(--ink);
-  text-decoration: none;
-
-  &:hover {
-    color: var(--accent);
+  &:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - $space-md) / 2);
   }
 }
 
-.guides__summary {
-  max-width: 70ch;
-  color: var(--text);
-  overflow-wrap: anywhere;
+.guides__meta {
+  padding-top: $space-sm;
+  margin-top: auto;
+  font-weight: $font-weight-medium;
+  color: var(--muted);
 }
+
+/* #region RESPONSIVE */
+@include mobile {
+  .guides__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guides__item:only-child {
+    width: 100%;
+  }
+}
+
+/* #endregion */

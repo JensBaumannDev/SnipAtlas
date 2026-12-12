@@ -4,16 +4,6 @@
   display: block;
 }
 
-// Header
-.concept-detail__summary {
-  color: var(--muted);
-}
-
-// Body
-.concept-detail__body {
-  @include page-body;
-}
-
 .concept-detail__explanation {
   max-width: 70ch;
   overflow-wrap: anywhere;

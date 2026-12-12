@@ -1,16 +1,37 @@
 :root {
   // Surfaces and text
   --bg: #fff;
-  --chrome: #fff;
-  --surface: #f4f4f4;
+  --chrome: rgb(255 255 255 / 85%);
+  --surface: #f5f5f7;
+  --surface-card: #eff0f3;
+  --card: #fff;
   --backdrop: rgb(23 26 32 / 25%);
   --raised: #fff;
   --ink: #171a20;
   --text: #393c41;
   --muted: #6e6e73;
+  --muted-strong: #636368;
   --line: #e5e5e5;
+  --line-soft: rgb(0 0 0 / 6%);
   --hover: rgb(23 26 32 / 4.5%);
   --scrollbar: rgb(23 26 32 / 22%);
+
+  // Tints
+  --tint-lilac: #f3f1fb;
+  --tint-blue: #edf3fc;
+  --tint-white: rgb(255 255 255 / 70%);
+  --head-gradient: linear-gradient(120deg, #e8f0fb 0%, #eceefb 50%, #f1eafb 100%);
+  --brand-gradient: linear-gradient(90deg, #3d6fd6, #8a5cd6);
+  --card-shadow: 0 10px 30px rgb(0 0 0 / 8%);
+  --search-shadow: 0 10px 30px rgb(60 70 140 / 12%);
+
+  // Area colors
+  --area-commands: #0071e3;
+  --area-concepts: #7c4fe0;
+  --area-guides: #1f9d55;
+  --area-errors: #ea580c;
+  --area-glossary: #0e8f9b;
+  --area-ai: #d63384;
 
   // Accent
   --accent-blue: #06c;
@@ -26,19 +47,14 @@
   --success-soft: color-mix(in srgb, var(--success) 10%, transparent);
 
   // Code blocks and syntax colors
-  --code-bg: #f4f4f4;
+  --code-bg: #eff0f3;
   --code-ink: #171a20;
-  --code-dim: #6e6e73;
+  --code-dim: #636368;
   --sx-cmd: #2f5bea;
   --sx-kw: #7c3aed;
   --sx-str: #0e7a54;
   --sx-flag: #0e7490;
-  --sx-num: #b4530c;
-
-  // Terminal
-  --term-bg: #fff;
-  --term-bar: #f4f4f4;
-  --term-edge: #e5e5e5;
+  --sx-num: #a84d0b;
 
   color-scheme: light;
 }

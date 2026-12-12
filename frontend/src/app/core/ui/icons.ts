@@ -1,6 +1,7 @@
 import { LucideIconData } from '@lucide/angular';
 import {
   AppWindow,
+  Bell,
   ArrowLeft,
   ArrowRight,
   ArrowRightLeft,
@@ -9,6 +10,7 @@ import {
   Bot,
   Bug,
   Check,
+  CircleQuestionMark,
   ChevronDown,
   ChevronRight,
   CircleCheck,
@@ -20,6 +22,8 @@ import {
   Flag,
   FlaskConical,
   Folder,
+  FolderTree,
+  Layers,
   Lightbulb,
   ListOrdered,
   LogOut,
@@ -27,6 +31,7 @@ import {
   MessageSquare,
   Route,
   Search,
+  Server,
   Settings,
   Sparkles,
   Square,
@@ -45,6 +50,7 @@ export const arrowRightLeftIcon: LucideIconData = {
   name: 'arrow-right-left',
   node: ArrowRightLeft,
 };
+export const bellIcon: LucideIconData = { name: 'bell', node: Bell };
 export const bookAIcon: LucideIconData = { name: 'book-a', node: BookA };
 export const bookTextIcon: LucideIconData = { name: 'book-text', node: BookText };
 export const botIcon: LucideIconData = { name: 'bot', node: Bot };
@@ -52,6 +58,10 @@ export const bugIcon: LucideIconData = { name: 'bug', node: Bug };
 export const checkIcon: LucideIconData = { name: 'check', node: Check };
 export const chevronDownIcon: LucideIconData = { name: 'chevron-down', node: ChevronDown };
 export const chevronRightIcon: LucideIconData = { name: 'chevron-right', node: ChevronRight };
+export const circleQuestionIcon: LucideIconData = {
+  name: 'circle-question-mark',
+  node: CircleQuestionMark,
+};
 export const circleCheckIcon: LucideIconData = { name: 'circle-check', node: CircleCheck };
 export const copyIcon: LucideIconData = { name: 'copy', node: Copy };
 export const eyeIcon: LucideIconData = { name: 'eye', node: Eye };
@@ -61,6 +71,8 @@ export const flagIcon: LucideIconData = { name: 'flag', node: Flag };
 export const flaskConicalIcon: LucideIconData = { name: 'flask-conical', node: FlaskConical };
 export const fileIcon: LucideIconData = { name: 'file', node: File };
 export const folderIcon: LucideIconData = { name: 'folder', node: Folder };
+export const folderTreeIcon: LucideIconData = { name: 'folder-tree', node: FolderTree };
+export const layersIcon: LucideIconData = { name: 'layers', node: Layers };
 export const lightbulbIcon: LucideIconData = { name: 'lightbulb', node: Lightbulb };
 export const listOrderedIcon: LucideIconData = { name: 'list-ordered', node: ListOrdered };
 export const logOutIcon: LucideIconData = { name: 'log-out', node: LogOut };
@@ -69,6 +81,7 @@ export const messageSquareIcon: LucideIconData = { name: 'message-square', node:
 export const routeIcon: LucideIconData = { name: 'route', node: Route };
 export const trashIcon: LucideIconData = { name: 'trash-2', node: Trash2 };
 export const searchIcon: LucideIconData = { name: 'search', node: Search };
+export const serverIcon: LucideIconData = { name: 'server', node: Server };
 export const settingsIcon: LucideIconData = { name: 'settings', node: Settings };
 export const sparklesIcon: LucideIconData = { name: 'sparkles', node: Sparkles };
 export const squareIcon: LucideIconData = { name: 'square', node: Square };

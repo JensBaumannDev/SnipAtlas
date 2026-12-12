@@ -1,5 +1,5 @@
 <app-disclosure [anchor]="error().slug" [(expanded)]="expanded">
-  <code disclosure-title class="error-card__message">{{ error().message }}</code>
+  <span disclosure-title>{{ error().message }}</span>
   <span disclosure-summary>{{ error().meaning }}</span>
 
   <app-error-body [error]="error()" />

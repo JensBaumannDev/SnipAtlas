@@ -1,26 +1,24 @@
 @use 'abstracts' as *;
 
 :host {
-  display: flex;
-  flex-direction: column;
-  gap: $space-xl;
+  display: block;
 }
 
-// Intro
-
-.settings__lead {
-  color: var(--muted);
-}
-
-// Sections
-.settings__section {
+// Layout
+.settings {
   display: flex;
   flex-direction: column;
-  gap: $space-md;
+  gap: $space-sm + $space-xs;
+
+  &--page {
+    @include wrap;
+
+    max-width: calc(#{rem(760)} + 2 * #{$wrap-padding});
+  }
 }
 
 .settings__heading {
-  font-size: $font-size-lg;
+  font-size: rem(19);
 }
 
 // Theme
@@ -28,6 +26,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: $space-md;
+  align-self: stretch;
 
   &--accents {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -40,9 +39,9 @@
   gap: $space-sm;
   padding: $space-sm;
   cursor: pointer;
-  background: var(--surface);
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: $radius-xl;
+  border-radius: $radius-card;
   transition: border-color var(--duration-fast);
 
   &:hover {
@@ -61,8 +60,6 @@
 .settings__preview {
   display: flex;
   height: rem(88);
-  border: 1px solid var(--line);
-  border-radius: $radius-md;
 }
 
 .settings__preview-half {
@@ -71,7 +68,7 @@
   flex-direction: column;
   gap: $space-sm;
   padding: $space-md;
-  background: var(--bg);
+  background: var(--surface);
   border-radius: $radius-md;
 }
 
@@ -88,7 +85,7 @@
 
   &--muted {
     width: 85%;
-    background: var(--line);
+    background: var(--surface-card);
   }
 }
 
@@ -104,11 +101,10 @@
 // Rows
 .settings__row {
   display: flex;
-  gap: $space-lg;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: $space-md;
-  border-top: 1px solid var(--line);
+  flex-direction: column;
+  gap: $space-md;
+  align-items: flex-start;
+  padding: $space-lg rem(28);
 }
 
 .settings__text {
@@ -141,9 +137,8 @@
   }
 
   .settings__row {
-    flex-direction: column;
-    gap: $space-md;
     align-items: stretch;
+    padding: rem(20);
   }
 
   .segmented {

@@ -31,7 +31,7 @@
   gap: rem(4) $space-xs;
   align-items: center;
   padding: rem(2) rem(6);
-  font-family: $font-mono;
+  font-family: inherit;
   color: var(--ink);
   border-radius: $radius-sm;
 
@@ -69,7 +69,6 @@
 }
 
 .project-tree__badge {
-  font-family: $font-sans;
   font-weight: $font-weight-semibold;
 
   .project-tree__row--new & {
@@ -86,7 +85,6 @@
 }
 
 .project-tree__untracked {
-  font-family: $font-sans;
   color: var(--muted);
 
   .project-tree__row--new &,

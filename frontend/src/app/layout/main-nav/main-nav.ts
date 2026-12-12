@@ -5,7 +5,9 @@ import { LucideDynamicIcon } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { filter } from 'rxjs';
 import { AREA_LINKS, NavArea, areaForUrl } from '../../core/content/area-links';
-import { chevronDownIcon, menuIcon, routeIcon, xIcon } from '../../core/ui/icons';
+import { LoginDialog } from '../../core/auth/login-dialog';
+import { Session } from '../../core/auth/session';
+import { chevronDownIcon, menuIcon, xIcon } from '../../core/ui/icons';
 import { AreaMenu } from '../area-menu/area-menu';
 
 const OPEN_DELAY = 150;
@@ -23,15 +25,16 @@ const CLOSE_DELAY = 300;
 })
 export class MainNav {
   private readonly router = inject(Router);
+  private readonly loginDialog = inject(LoginDialog);
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
   private hoverTimer: number | undefined;
 
+  protected readonly session = inject(Session);
   protected readonly links = AREA_LINKS;
   protected readonly chevronDownIcon = chevronDownIcon;
   protected readonly menuIcon = menuIcon;
-  protected readonly routeIcon = routeIcon;
   protected readonly xIcon = xIcon;
   protected readonly openArea = signal<NavArea | undefined>(undefined);
   protected readonly menuOpen = signal(false);
@@ -53,6 +56,11 @@ export class MainNav {
 
   protected toggleMenu(): void {
     this.menuOpen.update((open) => !open);
+  }
+
+  protected openLogin(): void {
+    this.menuOpen.set(false);
+    void this.loginDialog.open();
   }
 
   protected onPointerEnter(area: NavArea, event: PointerEvent): void {

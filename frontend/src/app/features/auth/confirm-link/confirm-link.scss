@@ -1,27 +1,27 @@
 @use 'abstracts' as *;
 
 :host {
-  display: flex;
-  flex-direction: column;
-  gap: $space-xl;
-  padding-block: $space-xxl;
+  display: block;
 }
 
 // Result
 .confirm-link__result {
+  @include card;
+
   display: flex;
   flex-direction: column;
   gap: $space-md;
   align-items: center;
-  align-self: center;
-  max-width: rem(720);
+  max-width: rem(560);
+  padding: $space-xl;
+  margin-inline: auto;
   text-align: center;
 }
 
 /* #region RESPONSIVE */
-@include mobile {
-  :host {
-    padding-block: $space-md $space-xl;
+@include small {
+  .confirm-link__result {
+    padding: $space-lg rem(20);
   }
 }
 
