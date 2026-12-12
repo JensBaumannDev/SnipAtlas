@@ -1,6 +1,8 @@
 @if (guide(); as guide) {
   <app-topic-header
     [heading]="guide.title"
+    [icon]="headerIcon"
+    iconTone="debugging"
     [parentLabel]="'pages.debugging' | translate"
     parentLink="/fehler"
   >

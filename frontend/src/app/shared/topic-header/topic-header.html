@@ -7,7 +7,11 @@
   @if (topic(); as topic) {
     <app-topic-logo class="page-head__logo" [topic]="topic" />
   } @else if (icon(); as icon) {
-    <span class="page-head__icon" aria-hidden="true">
+    <span
+      class="page-head__icon"
+      [class]="iconTone() ? 'page-head__icon--' + iconTone() : ''"
+      aria-hidden="true"
+    >
       <svg [lucideIcon]="icon" class="icon"></svg>
     </span>
   }

@@ -13,6 +13,7 @@ import { TopicLogo } from '../topic-logo/topic-logo';
 export class TopicHeader {
   readonly topic = input<Topic>();
   readonly icon = input<LucideIconData>();
+  readonly iconTone = input<string>();
   readonly heading = input.required<string>();
   readonly parentLabel = input<string>();
   readonly parentLink = input<string | string[]>();

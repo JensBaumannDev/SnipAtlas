@@ -3,6 +3,9 @@
 } @else {
   <header class="page-head">
     <p class="page-head__eyebrow">{{ 'myProject.title' | translate }}</p>
+    <span class="page-head__icon" aria-hidden="true">
+      <svg [lucideIcon]="headerIcon" class="icon"></svg>
+    </span>
     <h1>{{ 'myProject.home.title' | translate }}</h1>
     <p class="page-head__lead">{{ 'myProject.intro.lead' | translate }}</p>
   </header>
