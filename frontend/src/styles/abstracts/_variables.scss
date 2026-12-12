@@ -7,7 +7,6 @@ $font-sans:
   'Segoe UI',
   system-ui,
   sans-serif;
-$font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', consolas, monospace;
 
 // Font sizes
 $font-size-base: rem(16);
@@ -28,6 +27,7 @@ $font-size-title: rem(56);
 $font-size-title-mobile: rem(44);
 $font-size-title-small: rem(36);
 $font-size-title-tiny: rem(30);
+$prose-width: 70ch;
 $font-size-brand-hero: rem(60);
 $font-size-logo: rem(22);
 
@@ -73,7 +73,6 @@ $head-padding-bottom-mobile: rem(48);
 $head-lead-width: rem(640);
 $head-icon-size: rem(72);
 $wrap-max-width: rem(1200);
-$article-max-width: rem(820);
 $wrap-padding: rem(32);
 $wrap-padding-mobile: rem(20);
 $card-lift: -3px;

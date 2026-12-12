@@ -51,7 +51,7 @@
 }
 
 .profile-requests__answer {
-  max-width: 70ch;
+  max-width: $prose-width;
   padding: $space-xs $space-md;
   margin-top: $space-sm;
   border-left: 2px solid var(--accent);

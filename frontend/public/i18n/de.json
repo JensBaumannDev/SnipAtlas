@@ -601,7 +601,7 @@
     }
   },
   "legal": {
-    "updated": "Stand: November 2026",
+    "updated": "Stand: Dezember 2026",
     "country": "Deutschland",
     "email": "E-Mail:",
     "imprint": {
@@ -640,7 +640,7 @@
       },
       "logsText": "Diese Daten brauche ich, um den Betrieb sicherzustellen, Fehler zu finden und Angriffe abzuwehren. Ich führe sie nicht mit anderen Daten zusammen und werte sie nicht für Statistiken aus. Die Logdateien werden nach 14 Tagen automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.",
       "resources": "Schriften und Symbole",
-      "resourcesText": "Die Schriften Urbanist und IBM Plex Mono, die Symbole und die Logos der Themen liegen auf dem eigenen Server und werden von dort geladen. Es besteht keine Verbindung zu Google Fonts oder Content-Delivery-Netzwerken. Einzige Ausnahme ist die Besucherstatistik mit Umami (siehe nächster Abschnitt).",
+      "resourcesText": "Die Schrift Urbanist, die Symbole und die Logos der Themen liegen auf dem eigenen Server und werden von dort geladen. Es besteht keine Verbindung zu Google Fonts oder Content-Delivery-Netzwerken. Einzige Ausnahme ist die Besucherstatistik mit Umami (siehe nächster Abschnitt).",
       "analytics": "Webanalyse mit Umami",
       "analyticsText": "SnipAtlas nutzt den Webanalysedienst Umami Cloud, angeboten von Umami Software, Inc. (USA). Die erfassten Daten werden auf Servern in der Europäischen Union gespeichert. Umami erfasst anonymisierte Nutzungsdaten wie aufgerufene Seiten, Verweildauer, verweisende Website (Referrer), ungefähres Herkunftsland, Gerätetyp, Browser und Betriebssystem. So kann ich nachvollziehen, wie SnipAtlas genutzt wird, und es verbessern.",
       "analyticsPrivacy": "Umami setzt keine Cookies, speichert keine Informationen auf deinem Endgerät und erstellt keine geräteübergreifenden Profile. Deine IP-Adresse wird nicht gespeichert, sondern nur kurzzeitig zur Bildung eines anonymen, regelmäßig wechselnden Prüfwerts verwendet. Eine Identifizierung einzelner Besucher ist mir nicht möglich.",

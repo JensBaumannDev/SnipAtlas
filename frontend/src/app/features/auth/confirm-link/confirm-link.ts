@@ -1,6 +1,7 @@
 import { Location, NgTemplateOutlet } from '@angular/common';
 import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { EmailConfirmation } from '../../../core/auth/email-confirmation';
@@ -8,6 +9,7 @@ import { MailLink, readMailLink } from '../../../core/auth/link';
 import { LoginDialog } from '../../../core/auth/login-dialog';
 import { Session } from '../../../core/auth/session';
 import { ApiError, formErrorText, toApiError } from '../../../core/http/api-error';
+import { mailCheckIcon } from '../../../core/ui/icons';
 
 export type MailLinkKind = 'activation' | 'email';
 
@@ -16,12 +18,14 @@ type ConfirmStatus = 'pending' | 'done' | 'invalid' | 'failed';
 const NEXT_LINKS: Record<MailLinkKind, string> = { activation: '/', email: '/profil' };
 
 @Component({
-  imports: [NgTemplateOutlet, RouterLink, TranslatePipe],
+  imports: [LucideDynamicIcon, NgTemplateOutlet, RouterLink, TranslatePipe],
   selector: 'app-confirm-link',
   styleUrl: './confirm-link.scss',
   templateUrl: './confirm-link.html',
 })
 export class ConfirmLink {
+  protected readonly headerIcon = mailCheckIcon;
+
   private readonly route = inject(ActivatedRoute);
   private readonly session = inject(Session);
   private readonly emailConfirmation = inject(EmailConfirmation);

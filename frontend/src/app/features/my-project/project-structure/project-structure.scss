@@ -6,9 +6,11 @@
 
 // Body
 .project-structure {
-  @include page-body($space-xl);
-
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
   align-items: flex-start;
+  width: 100%;
 }
 
 .project-structure__info {

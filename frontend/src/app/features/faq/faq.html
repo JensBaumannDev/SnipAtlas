@@ -18,7 +18,7 @@
 </header>
 
 <div class="surface">
-  <div class="surface__inner surface__inner--narrow">
+  <div class="surface__inner">
     @for (group of groups; track group.id) {
       <section class="topic-page__section" [attr.aria-labelledby]="'faq-' + group.id">
         <h2 class="topic-page__section-title faq__heading" [id]="'faq-' + group.id">

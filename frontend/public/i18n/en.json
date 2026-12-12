@@ -601,7 +601,7 @@
     }
   },
   "legal": {
-    "updated": "Last updated: November 2026",
+    "updated": "Last updated: December 2026",
     "country": "Germany",
     "email": "Email:",
     "imprint": {
@@ -640,7 +640,7 @@
       },
       "logsText": "I need this data to keep the site running, find errors and fend off attacks. I do not combine it with other data and do not use it for statistics. The log files are deleted automatically after 14 days. The legal basis is Art. 6 (1) (f) GDPR.",
       "resources": "Fonts and icons",
-      "resourcesText": "The Urbanist and IBM Plex Mono fonts, the icons and the topic logos are stored on my own server and loaded from there. There is no connection to Google Fonts or content delivery networks. The only exception is the visitor statistics with Umami (see the next section).",
+      "resourcesText": "The Urbanist font, the icons and the topic logos are stored on my own server and loaded from there. There is no connection to Google Fonts or content delivery networks. The only exception is the visitor statistics with Umami (see the next section).",
       "analytics": "Web analytics with Umami",
       "analyticsText": "SnipAtlas uses the web analytics service Umami Cloud, provided by Umami Software, Inc. (USA). The collected data is stored on servers in the European Union. Umami collects anonymised usage data such as pages visited, time spent on the site, referring website, approximate country of origin, device type, browser and operating system. This helps me understand how SnipAtlas is used and improve it.",
       "analyticsPrivacy": "Umami does not set cookies, does not store any information on your device and does not create cross-device profiles. Your IP address is not stored; it is only used briefly to generate an anonymous, regularly rotating check value. I am not able to identify individual visitors.",

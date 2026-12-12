@@ -1,6 +1,8 @@
 @if (guide(); as guide) {
   <app-topic-header
     [heading]="guide.title"
+    [icon]="headerIcon"
+    iconTone="debugging"
     [parentLabel]="'pages.debugging' | translate"
     parentLink="/fehler"
   >
@@ -8,7 +10,7 @@
   </app-topic-header>
 
   <div class="surface">
-    <div class="surface__inner surface__inner--narrow">
+    <div class="surface__inner">
       <article class="article debug-way__body">
         <app-debug-guide-steps [guide]="guide" [level]="2" />
         <app-report-link [subject]="('report.guide' | translate) + ': ' + guide.title" />

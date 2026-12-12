@@ -179,7 +179,7 @@ $jump-offset: calc(#{$sticky-top} + #{rem(84)});
 
 .glossary__names {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-flow: row dense;
   gap: $space-sm;
 }
@@ -254,6 +254,12 @@ $jump-offset: calc(#{$sticky-top} + #{rem(84)});
 }
 
 /* #region RESPONSIVE */
+@include nav-compact {
+  .glossary__names {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @include mobile {
   .glossary__bar--stuck {
     padding-inline: $wrap-padding-mobile;

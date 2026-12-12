@@ -13,7 +13,7 @@
 
     @if (resolved(); as resolved) {
       <div class="surface">
-        <div class="surface__inner surface__inner--narrow">
+        <div class="surface__inner">
           <article class="article entry-detail__body">
             <app-term-text class="entry-detail__description" [text]="entry.description" />
             <app-code-block [code]="resolved.code" [language]="entry.language" [os]="resolved.os" />

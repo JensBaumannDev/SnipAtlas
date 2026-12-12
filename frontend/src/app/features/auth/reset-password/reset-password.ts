@@ -3,6 +3,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
 import { ApiError, fieldErrorKey, formErrorText, toApiError } from '../../../core/http/api-error';
@@ -13,16 +14,19 @@ import { PasswordReset } from '../../../core/auth/password-reset';
 import { Session } from '../../../core/auth/session';
 import { PasswordField } from '../../../shared/password-field/password-field';
 import { hasVisibleError, injectApiError, injectFocusInvalid, passwordsMatch } from '../auth-form';
+import { keyRoundIcon } from '../../../core/ui/icons';
 
 type ResetStatus = 'form' | 'done' | 'invalid';
 
 @Component({
-  imports: [PasswordField, ReactiveFormsModule, TranslatePipe],
+  imports: [LucideDynamicIcon, PasswordField, ReactiveFormsModule, TranslatePipe],
   selector: 'app-reset-password',
   styleUrl: './reset-password.scss',
   templateUrl: './reset-password.html',
 })
 export class ResetPassword {
+  protected readonly headerIcon = keyRoundIcon;
+
   private readonly focusInvalid = injectFocusInvalid();
   private readonly loginDialog = inject(LoginDialog);
   private readonly passwordReset = inject(PasswordReset);

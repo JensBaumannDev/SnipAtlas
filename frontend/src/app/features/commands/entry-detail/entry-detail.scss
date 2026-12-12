@@ -5,6 +5,6 @@
 }
 
 .entry-detail__description {
-  max-width: 70ch;
+  max-width: $prose-width;
   color: var(--muted);
 }

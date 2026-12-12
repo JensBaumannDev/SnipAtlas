@@ -11,10 +11,6 @@
 
 .surface__inner {
   @include wrap;
-
-  &--narrow {
-    max-width: calc(#{$article-max-width} + 2 * #{$wrap-padding});
-  }
 }
 
 .surface__heading {
