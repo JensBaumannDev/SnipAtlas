@@ -90,7 +90,8 @@
     "signedIn": "You are signed in.",
     "signedOut": "You are signed out.",
     "downloaded": "The download has started.",
-    "settingUpdated": "Setting updated."
+    "settingUpdated": "Setting updated.",
+    "projectFailed": "Your project could not be loaded."
   },
   "account": {
     "menu": "Account menu",

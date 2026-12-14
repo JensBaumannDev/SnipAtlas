@@ -296,13 +296,12 @@ class ProjectView(generics.GenericAPIView):
 
     serializer_class = ProjectSerializer
 
-    def get_object(self) -> Project:
-        """Return the project of the logged-in user or raise 404."""
-        return get_object_or_404(Project, user=self.request.user)
-
     def get(self, request: Request) -> Response:
-        """Return the project with its progress and notes."""
-        return Response(self.get_serializer(self.get_object()).data)
+        """Return the project with its progress and notes, or 204 without a project."""
+        project = Project.objects.filter(user=request.user).first()
+        if project is None:
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        return Response(self.get_serializer(project).data)
 
     def put(self, request: Request) -> Response:
         """Create the project or replace its blocks, keeping progress and notes."""

@@ -90,7 +90,8 @@
     "signedIn": "Du bist angemeldet.",
     "signedOut": "Du bist abgemeldet.",
     "downloaded": "Der Download wurde gestartet.",
-    "settingUpdated": "Einstellung aktualisiert."
+    "settingUpdated": "Einstellung aktualisiert.",
+    "projectFailed": "Dein Projekt konnte nicht geladen werden."
   },
   "account": {
     "menu": "Konto-Menü",

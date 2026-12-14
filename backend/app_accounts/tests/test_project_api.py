@@ -100,10 +100,15 @@ def filled_project(
 
 
 # Read
-def test_project_without_project_returns_404(logged_in: APIClient, other_project: Project) -> None:
+def test_project_without_project_returns_204(logged_in: APIClient, other_project: Project) -> None:
     response = logged_in.get(PROJECT_URL)
-    assert response.status_code == 404
-    assert response.json() == {'code': 'not_found'}
+    assert response.status_code == 204
+    assert response.content == b''
+
+
+def test_project_after_delete_returns_204(logged_in: APIClient, my_project: Project) -> None:
+    logged_in.delete(PROJECT_URL)
+    assert logged_in.get(PROJECT_URL).status_code == 204
 
 
 def test_project_returns_exact_form(logged_in: APIClient, my_project: Project) -> None:
