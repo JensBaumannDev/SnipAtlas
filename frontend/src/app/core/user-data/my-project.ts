@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Service, computed, effect, inject, signal } from '@angular/core';
-import { Observable, map, tap } from 'rxjs';
+import { Observable, Subscription, map, tap } from 'rxjs';
 import { UserProject } from '../models/roadmap';
 import { Session } from '../auth/session';
+import { Notifications } from '../ui/notifications';
 
 const URL = '/api/me/project/';
 
@@ -10,6 +11,7 @@ const URL = '/api/me/project/';
 export class MyProject {
   private readonly http = inject(HttpClient);
   private readonly session = inject(Session);
+  private readonly notifications = inject(Notifications);
 
   readonly project = signal<UserProject | null | undefined>(undefined);
   readonly ready = computed(() => !!this.session.user() && this.project() !== undefined);
@@ -20,12 +22,16 @@ export class MyProject {
       const event = this.session.authEvent();
       this.project.set(undefined);
       if (event === 'login' || event === 'restore') {
-        const request = this.http.get<UserProject>(URL).subscribe({
-          next: (project) => this.project.set(project),
-          error: () => this.project.set(null),
-        });
+        const request = this.load();
         onCleanup(() => request.unsubscribe());
       }
+    });
+  }
+
+  private load(): Subscription {
+    return this.http.get<UserProject | null>(URL).subscribe({
+      next: (project) => this.project.set(project),
+      error: () => this.notifications.show('notifications.projectFailed'),
     });
   }
 
