@@ -1,9 +1,9 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" width="100%" alt="SnipAtlas. Reference for junior developers. From the first command to a project online.">
+  <img src=".github/assets/banner.svg" width="100%" alt="SnipAtlas. For everyone starting out in web development. Commands to copy, basics, guides and error messages with solutions.">
 </p>
 
 <p align="center">
-  <a href="https://snipatlas.jensbaumann.com/"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/link-live.svg" alt="Live demo: snipatlas.jensbaumann.com"></a>
+  <a href="https://snipatlas.jensbaumann.com/"><img src=".github/assets/btn-visit.svg" height="46" alt="Visit SnipAtlas: snipatlas.jensbaumann.com"></a>
 </p>
 
 ---
@@ -55,17 +55,7 @@ The project has its own frontend and backend: an **Angular** app with server-sid
 
 ## Tech Stack
 
-**Frontend**
-
-<img src=".github/assets/frontend.svg" alt="Angular, TypeScript, SCSS">
-
-**Backend**
-
-<img src=".github/assets/backend.svg" alt="Python, Django, Django REST, PostgreSQL">
-
-**Tools**
-
-<img src=".github/assets/tools.svg" alt="Docker, Nginx, Linux, Git">
+<img src=".github/assets/stack.svg" width="100%" alt="Backend: Python, Django, Django REST, PostgreSQL. Frontend: Angular, TypeScript, SCSS. Ops and tools: Docker, Nginx, Linux, Git.">
 
 * **Frontend:** Angular 22 (standalone components, signals, SSR with Express), TypeScript 6, SCSS, ngx-translate, Lucide and Simple Icons
 * **Backend:** Python 3.14, Django 6.1, Django REST Framework 3.18, django-modeltranslation, camelCase JSON
@@ -204,13 +194,11 @@ The live version runs on an Ubuntu server with `docker-compose.prod.yml`:
 
 ---
 
-<div align="center">
+<a href="mailto:info@jensbaumann.com"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/contact.webp" width="100%" alt="Got a job, a project or just an idea? I'd love to hear from you."></a>
 
-**Got a job, a project or just an idea? I'd love to hear from you.**
-
-<a href="https://jensbaumann.com/"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/contact-portfolio.svg" alt="Portfolio: jensbaumann.com"></a>
-<a href="https://www.linkedin.com/in/jens-baumann-7a6866315/"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/contact-linkedin.svg" alt="LinkedIn"></a>
-<a href="https://www.malt.de/profile/jensbaumann"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/contact-malt.svg" alt="Malt"></a>
-<a href="mailto:info@jensbaumann.com"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/contact-email.svg" alt="Email: info@jensbaumann.com"></a>
-
-</div>
+<p align="center">
+  <a href="https://jensbaumann.com/"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/btn-portfolio.webp" height="46" alt="Portfolio: jensbaumann.com"></a>
+  <a href="https://www.linkedin.com/in/jens-baumann-7a6866315/"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/btn-linkedin.webp" height="46" alt="LinkedIn"></a>
+  <a href="https://www.malt.de/profile/jensbaumann"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/btn-malt.webp" height="46" alt="Malt"></a>
+  <a href="mailto:info@jensbaumann.com"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/btn-email.webp" height="46" alt="Email: info@jensbaumann.com"></a>
+</p>
